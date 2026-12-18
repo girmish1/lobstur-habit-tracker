@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062c25">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lobstur">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Lobstur Smart Habit</title>
+<style>
+:root{--cell:#0b3028;--bg:#061d19;--panel:#0b2b25;--panel2:#10382f;--green:#19a879;--mint:#8be0bd;--gold:#d6b76b;--white:#f4fbf7;--muted:#9bb8ad;--red:#ef6c72;--line:#245247;--gray:#91a49d}
+body[data-theme="ocean"]{--cell:#0d2748;--bg:#071b35;--panel:#102b50;--panel2:#173d6b;--green:#368fe8;--mint:#a8d5ff;--gold:#f2cf78;--white:#f4f8ff;--muted:#a9bdd9;--line:#315681}
+body[data-theme="purple"]{--cell:#2b1a44;--bg:#201333;--panel:#34204f;--panel2:#49306c;--green:#ad78ed;--mint:#dfc3ff;--gold:#f1d18b;--white:#fcf8ff;--muted:#c9b6dd;--line:#62477e}
+body[data-theme="sunset"]{--cell:#3f1a29;--bg:#30151f;--panel:#4b2030;--panel2:#682c40;--green:#e36b83;--mint:#ffc0cb;--gold:#f4c878;--white:#fff7fa;--muted:#dcb0bd;--line:#794253}
+body[data-theme="light"]{--bg:#f2f5f9;--panel:#fff;--panel2:#e5ebf4;--green:#426bb5;--mint:#345b9e;--gold:#a77b28;--white:#1e2b40;--muted:#63738c;--red:#c63d49;--line:#cbd5e3}
+body[data-theme="light"] header,body[data-theme="light"] footer{background:#f2f5f9ed}body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{background:#f7fbf8;color:#17372b}body[data-theme="light"] .hero{background:linear-gradient(135deg,#d7eee1,#c3e5d2);border-color:#a8cfb9}body[data-theme="light"] .hero p{color:#456b59}body[data-theme="light"] .stat{background:#ffffffaa;border-color:#c1ddcc}body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#edf6f0)}body[data-theme="light"] .performance th,body[data-theme="light"] .performance td,body[data-theme="light"] .sumtable th,body[data-theme="light"] .sumtable td,body[data-theme="light"] .calcell{background:#e5f1e9}body[data-theme="light"] .tab{background:#fff;color:#587367}body[data-theme="light"] .tab.active{background:#cde8d8;color:#17372b}body[data-theme="light"] .day{background:#f7fbf8}body[data-theme="light"] .btn{color:#17372b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,var(--bg),var(--panel) 55%,var(--bg));color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:18px 16px 12px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;max-width:850px;margin:auto}.brand h1{font-size:21px;margin:0;letter-spacing:.4px}.brand h1 span{color:var(--gold)}.header-tools{display:flex;align-items:center;gap:8px}.theme-btn{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:11px;padding:9px 10px;font-size:12px}.theme-menu{display:none;position:absolute;right:14px;top:62px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;z-index:8;box-shadow:0 12px 28px #0006;min-width:155px}.theme-menu.open{display:grid;gap:6px}.theme-choice{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--white);text-align:left;font-size:12px}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+main{max-width:850px;margin:auto;padding:16px 14px 90px}.hero{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:15px;box-shadow:0 12px 30px #0003}.hero h2{margin:0 0 5px;font-size:20px}.hero p{margin:0;color:#b8d6c9;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stat{background:#061f1a88;border:1px solid #326556;border-radius:13px;padding:10px 7px;text-align:center}.stat b{display:block;font-size:20px;color:var(--mint)}.stat small{font-size:10px;color:#b6cfc4}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--white);padding:12px 13px;border-radius:12px;font-weight:650;font-size:13px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#13865f,#0e684d);border-color:#299b73}.btn.gold{border-color:#806b3e;color:#f1d99c}.btn.ghost{background:transparent}.btn.danger{border-color:#87494b;color:#ffb6b9}.btn:active{transform:scale(.98)}
+nav{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 12px;border-radius:20px;font-size:12px}.tab.active{background:var(--panel2);color:var(--white);border-color:var(--green)}
+.section{display:none}.section.active{display:block}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 12px}.section-title h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#0c3028,#09271f);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.card h3{font-size:15px;margin:0 0 7px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#173f34;color:#bcebd5}.pill.done{color:#9df0c9;background:#124a35}.pill.missed{color:#ffb5b8;background:#54282d}.pill.pending{color:#e6d59e;background:#4b4024}
+label{display:block;font-size:12px;color:#b8d2c7;margin:12px 0 5px}input,select,textarea{width:100%;background:#061f1a;color:var(--white);border:1px solid #315c50;border-radius:10px;padding:11px;font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--mint)}input[type=checkbox]{width:auto;accent-color:var(--green)}input[type=time],input[type=date]{color-scheme:dark}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#08251e;border:1px solid var(--line);padding:8px 0;text-align:center;border-radius:9px;font-size:11px}.day input{display:block;margin:0 auto 4px}.taskrow{display:flex;gap:7px;margin:7px 0}.taskrow input{flex:1}.taskrow button{width:38px}
+.performance-wrap{width:100%;overflow:hidden}.performance{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:11px}.performance th,.performance td,.sumtable th,.sumtable td{padding:7px 1px;text-align:center;background:var(--cell);border-radius:6px;overflow:hidden}.performance th{font-size:10px;color:#c4ddcf;font-weight:700}.performance th:first-child,.performance td:first-child{width:26%;text-align:left;padding-left:5px}.performance td:first-child{font-size:10px;color:#e7f5ed;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.performance .date{display:block;font-size:8px;color:#8eafa1;font-weight:400}.mark{font-size:14px;font-weight:800}.yes{color:#65e0a3}.no{color:#ff777d}.na{color:#7e9990}.wait{color:#e8cc78}.partial{color:#e5a95e}
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}.weeknav button{padding:8px 10px;font-size:11px}.weeklabel{text-align:center;font-size:11px;color:#c2d9ce}
+.progress{height:7px;background:#193e33;border-radius:10px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#15966a,#8be0bd);border-radius:10px}
+.empty{text-align:center;padding:28px 15px;color:var(--muted);border:1px dashed #376456;border-radius:15px}.empty b{display:block;color:#d8eee3;margin-bottom:5px}
+.small{font-size:11px;color:var(--muted)}.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.inline label{margin:0}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calcell{min-height:55px;background:#0b3028;border-radius:8px;padding:5px;text-align:center;font-size:11px}.calcell.today{outline:1px solid var(--gold)}.calcell .dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin:2px;background:var(--green)}.calhead{text-align:center;color:var(--muted);font-size:10px;padding:4px}
+.performance .comp{font-weight:800;color:var(--gold)}.performance td.hname,.sumtable td.hname{cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}.seg-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 6px;border-radius:12px;font-size:13px;font-weight:650;cursor:pointer}.seg-btn.active{background:var(--panel2);color:var(--white);border-color:var(--green)}
+.pickers{display:flex;gap:8px;margin:0 0 10px}.pickers select{flex:1;min-width:0}
+.weekcard{padding:7px;margin-bottom:12px}.weekhead{padding:3px 4px 7px;flex-wrap:wrap}.weekhead b{font-size:14px}
+.sumtable{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:12px}.sumtable th{font-size:10px;color:#c4ddcf;font-weight:700}.sumtable th:first-child,.sumtable td:first-child{text-align:left;padding-left:6px}.sumtable td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sumtable td{padding:8px 2px;overflow:hidden}.sumtable tr.total td{font-weight:800;color:var(--gold)}.sumtable .sm{display:none}
+.sumtable.habits th:first-child,.sumtable.habits td:first-child{width:40%}.sumtable.mtable th:first-child,.sumtable.mtable td:first-child{width:25%}.sumtable.ytable th:first-child,.sumtable.ytable td:first-child{width:36%}
+.linkbtn{border:0;background:none;color:var(--white);font:inherit;font-size:12px;padding:0;cursor:pointer;text-align:left;width:100%}
+.stats.four{grid-template-columns:repeat(4,1fr)}.stats.four .stat b{font-size:18px}
+.legend{padding:7px 4px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.nametip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(54px + env(safe-area-inset-bottom));max-width:90%;background:var(--panel2);color:var(--white);border:1px solid var(--green);border-radius:12px;padding:9px 14px;font-size:13px;z-index:9;display:none;box-shadow:0 8px 22px #0006}.nametip.show{display:block}
+body[data-theme="light"] .yes{color:#1c8a58}body[data-theme="light"] .no{color:#c63d49}body[data-theme="light"] .wait{color:#9a7414}body[data-theme="light"] .partial{color:#b86d16}body[data-theme="light"] .sumtable th,body[data-theme="light"] .performance th{color:#345b9e}
+@media(max-width:420px){.sumtable .lg{display:none}.sumtable .sm{display:inline}.sumtable{font-size:11px}.sumtable th{font-size:9px}}
+.hero{position:relative}.hero h2{padding-right:96px}
+.syncbtn{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:70px;border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:14px;padding:7px 8px;cursor:pointer;font:inherit}.syncbtn:active{transform:scale(.97)}
+.syncbtn .si{font-size:20px;line-height:1;display:inline-block}.syncbtn small{font-size:9.5px;line-height:1.1;color:var(--muted);white-space:nowrap}
+.syncbtn.synced{border-color:#299b73}.syncbtn.synced .si{color:#65e0a3}.syncbtn.failed{border-color:#87494b}.syncbtn.failed .si{color:#ff777d}.syncbtn.failed small{color:#ffb6b9}.syncbtn.syncing .si{animation:syncspin 1s linear infinite;color:var(--gold)}
+@keyframes syncspin{to{transform:rotate(360deg)}}
+footer{position:fixed;bottom:0;left:0;right:0;background:#061d19ed;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;color:#78988b;font-size:10px;z-index:4}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.show{display:flex}.modalbox{width:min(100%,600px);max-height:92vh;overflow:auto;background:#092820;border:1px solid #356556;border-radius:20px;padding:17px}.modalbox h2{margin:0 0 8px;font-size:18px}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}
+@media(min-width:600px){main{padding-top:22px}.actions{grid-template-columns:repeat(3,1fr)}.performance th:first-child,.performance td:first-child{width:25%;font-size:12px}.performance{font-size:13px}.performance th{font-size:12px}.performance .date{font-size:10px}}
+@media(max-width:380px){main{padding-left:9px;padding-right:9px}.performance{border-spacing:1px;font-size:10px}.performance th,.performance td{padding:6px 0}.performance th:first-child,.performance td:first-child{width:23%;padding-left:3px}.performance th{font-size:9px}.performance .date{font-size:7px}.performance td:first-child{font-size:9px}.mark{font-size:13px}.hero{padding:15px}.stats{gap:5px}}
+
+body.locked>header,body.locked>main,body.locked>footer,body.locked>.nametip{display:none}
+.auth{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(160deg,var(--bg),var(--panel) 55%,var(--bg));display:none;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.auth.show{display:block}
+.authbox{max-width:420px;margin:5vh auto 0;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:22px 18px;box-shadow:0 12px 30px #0004}
+.authbox h1{font-size:21px;margin:0;text-align:center;letter-spacing:.4px}.authbox h1 span{color:var(--gold)}
+.authbox .sub{text-align:center;color:var(--muted);font-size:12px;margin:3px 0 16px}
+.authbox h2{font-size:17px;margin:4px 0 2px}
+.authbox .btn{width:100%;margin-top:14px;padding:13px}
+.authbox form[hidden],.authbox div[hidden]{display:none}
+.authlink{border:0;background:none;color:var(--mint);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 0 0;display:block}
+.autherr{font-size:13px;min-height:18px;margin-top:12px;color:var(--red)}.autherr.ok{color:var(--mint)}
+.pinbox{letter-spacing:6px;font-size:18px;text-align:center}
+.theme-menu .whoami{padding:8px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px}
+.ethgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0}
+.ethd{border:1px solid var(--line);background:var(--panel);color:var(--white);border-radius:10px;padding:10px 0;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.ethd.ex{background:color-mix(in srgb,var(--red) 28%,var(--panel));border-color:var(--red);color:var(--white)}
+.ethd.inc{background:color-mix(in srgb,var(--green) 32%,var(--panel));border-color:var(--green);color:var(--white)}
+.ethd.ex::after{content:" ✕";font-size:10px}.ethd.inc::after{content:" ✓";font-size:10px}
+.ethsum{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.ethsum b{color:var(--white)}
+
+.mascot{width:min(190px,52vw);aspect-ratio:1;margin:0 auto 6px}
+.lob{width:100%;height:100%;overflow:visible;display:block}
+.lob *{transform-box:view-box}
+.lob .ring{transform-origin:120px 125px;animation:lobSpin 22s linear infinite}
+.lob .lb{animation:lobBob 2.6s ease-in-out infinite}
+.lob .clawL,.lob .clawR{transform-origin:98px 115px;animation:lobWave 2.2s ease-in-out infinite alternate}
+.lob .clawR{animation-delay:-1.1s}
+.lob .antL,.lob .antR{transform-origin:112px 74px;animation:lobAnt 1.8s ease-in-out infinite alternate}
+.lob .antR{animation-delay:-.9s}
+.lob .legs{transform-origin:98px 145px;animation:lobLeg .9s ease-in-out infinite alternate}
+.lob .legs.r{animation-delay:-.45s}
+.lob .tail{transform-origin:120px 200px;animation:lobTail 1.4s ease-in-out infinite alternate}
+.lob .eye{transform-origin:center;transform-box:fill-box;animation:lobBlink 4.2s infinite}
+.lob .key{transform-origin:120px 148px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:lobKey 2.4s ease-in-out infinite alternate}
+.lob .coin{animation:lobCoin 3s ease-in-out infinite alternate}
+.lob .coin.c2{animation-delay:-1s}.lob .coin.c3{animation-delay:-2s}
+.lob .smile,.lob .cheek{opacity:0;transition:opacity .2s}
+.lob .flat{transition:opacity .2s}
+.lob.happy .smile{opacity:1}.lob.happy .cheek{opacity:.85}.lob.happy .flat{opacity:0}
+.lob.happy .key{animation:none;transform:rotate(-38deg)}
+.lob.happy .clawL,.lob.happy .clawR{animation-duration:.45s}
+.lob.happy .lb{animation-duration:.7s}
+@keyframes lobSpin{to{transform:rotate(360deg)}}
+@keyframes lobBob{50%{transform:translateY(-5px)}}
+@keyframes lobWave{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes lobAnt{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes lobLeg{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes lobTail{from{transform:scaleX(.92) rotate(-4deg)}to{transform:scaleX(1.05) rotate(4deg)}}
+@keyframes lobBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes lobKey{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes lobCoin{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.lob *{animation:none!important}}
+.idlewarn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));width:min(92%,420px);z-index:70;background:var(--panel2);color:var(--white);border:1px solid var(--gold);border-radius:14px;padding:11px 14px;font-size:13px;text-align:center;box-shadow:0 8px 24px #0006;display:none}.idlewarn.show{display:block}.idlewarn b{color:var(--gold)}
+.avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:var(--panel2);color:var(--gold);font:inherit;font-weight:800;font-size:18px;overflow:hidden;padding:0;cursor:pointer;flex:none;display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}.hl>div{min-width:0}
+.avatar.big{width:112px;height:112px;font-size:44px;cursor:default;margin:4px auto 10px;border-width:3px}
+.pf{text-align:center}.pf h2{margin:0 0 2px}.pf .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.pf .btn{width:100%}
+@media(max-width:420px){.brand h1{font-size:15px;letter-spacing:0;white-space:nowrap}.theme-btn{white-space:nowrap}.header-tools>div{display:none}.brand .sub{font-size:10px}.avatar{width:38px;height:38px}}
+.phonerow{display:flex;gap:8px;align-items:stretch;margin-top:6px}.phonerow .cc{display:grid;place-items:center;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;color:var(--white)}.phonerow input{flex:1;min-width:0;margin-top:0}
+.authbox h2.ph{text-align:center;font-size:22px;margin:6px 0 2px}.authbox h2.ph::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--mint);margin:6px auto 4px}
+.authbox .small.c{text-align:center}.authsep{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}.authsep .authlink{display:inline;padding:0 0 0 4px}
+.pf hr{border:0;border-top:1px solid var(--line);margin:14px 0 2px}.pf .pinbox{margin-top:6px}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:9px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--white);font:inherit;font-weight:650;cursor:pointer;text-align:left}
+.opt .chk{opacity:0;color:var(--mint)}.opt.active{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,var(--panel))}.opt.active .chk{opacity:1}
+.langrow{display:flex;justify-content:center;gap:8px;margin:-6px 0 14px}.langchip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;cursor:pointer}.langchip.active{border-color:var(--mint);color:var(--white);background:color-mix(in srgb,var(--mint) 16%,var(--panel))}
+.dp{display:none;gap:6px;flex:1 1 100%;margin-top:6px}.dp select{flex:1;min-width:0;padding:10px 4px;margin-top:0}
+body.eth .form-grid.dates{grid-template-columns:1fr}
+#datePickerGroup>.inline{flex-wrap:wrap}
+</style>
+</head>
+<body class="locked">
+<div class="auth show" id="auth"><div class="authbox">
+<h1>LOBSTUR <span>SMART HABIT</span></h1><div class="sub">Build consistency, one action at a time</div>
+
+<div class="langrow" id="authLang"><button type="button" class="langchip" data-l="en">English</button><button type="button" class="langchip" data-l="am">አማርኛ</button></div>
+<form id="loginForm" novalidate autocomplete="off">
+<div id="lgStep1"><h2 class="ph">Login</h2><div class="small c">Enter your mobile number to continue.</div>
+<label for="lgPhone">Mobile Number</label><div class="phonerow"><span class="cc">+251</span><input id="lgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XXXXXXXX"></div>
+<button class="btn primary" type="submit">Next</button>
+<div class="authsep">Don't have an account?<button type="button" class="authlink" id="toSignup">Create New Account</button></div></div>
+<div id="lgStep2" hidden><div class="mascot" id="mascotLogin"></div><h2 class="ph">Enter your PIN</h2><div class="small c" id="lgWho"></div>
+<label for="lgPin">PIN</label><input id="lgPin" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••">
+<button type="button" class="authlink" id="forgotLink">Forgot PIN?</button>
+<button class="btn primary" type="submit">Log in</button>
+<button type="button" class="authlink" id="lgBack" style="margin:8px auto 0">Use a different number</button></div>
+</form>
+
+<form id="forgotForm" hidden novalidate autocomplete="off"><div class="mascot" id="mascotForgot"></div><h2 class="ph">Reset your PIN</h2><div class="small c" id="fgWho"></div>
+<label>Security question</label><div class="card" id="fgQuestion" style="margin:0;padding:10px"></div>
+<label for="fgAnswer">Your answer</label><input id="fgAnswer" maxlength="60" autocomplete="off">
+<label for="fgPin">New PIN (4–6 digits)</label><input id="fgPin" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+<label for="fgPin2">Confirm new PIN</label><input id="fgPin2" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+<button class="btn primary" type="submit">Reset PIN</button><button type="button" class="authlink" id="fgBack" style="margin:8px auto 0">Back to log in</button></form>
+
+<form id="signupForm" hidden novalidate autocomplete="off"><div class="mascot" id="mascotSignup"></div><h2 class="ph">Create your account</h2><div class="small c">Your records stay private on this device.</div>
+<label for="suName">Name</label><input id="suName" maxlength="50" autocomplete="name" placeholder="Your name">
+<label for="suPhone">Phone number</label><div class="phonerow"><span class="cc">+251</span><input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XXXXXXXX"></div>
+<label for="suPin">PIN (4–6 digits)</label><input id="suPin" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••">
+<label for="suPin2">Confirm PIN</label><input id="suPin2" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••">
+<label for="suQ">Security question</label><select id="suQ"></select>
+<label for="suA">Security answer</label><input id="suA" maxlength="60" autocomplete="off" placeholder="Used to reset your PIN">
+<button class="btn primary" type="submit">Create account</button><div class="authsep">Already have an account?<button type="button" class="authlink" id="toLogin">Log in</button></div></form>
+<div class="autherr" id="authErr" role="alert"></div>
+</div></div>
+<header><div class="brand"><div class="hl"><button type="button" class="avatar" id="avatarBtn" onclick="openProfile()" aria-label="Open profile"></button><div><h1>LOBSTUR <span>SMART HABIT</span></h1><div class="sub">Build consistency, one action at a time</div></div></div><div class="header-tools"><button class="theme-btn" onclick="toggleThemeMenu()">☰ Menu</button><div style="color:var(--gold);font-size:22px">✦</div></div><div class="theme-menu" id="themeMenu"><div class="whoami" id="whoami"></div><button class="theme-choice" onclick="openSetting('lang')">🌐 Language</button><button class="theme-choice" onclick="openSetting('cal')">📅 Calendar</button><button class="theme-choice" onclick="setTheme('default')">🌿 Emerald</button><button class="theme-choice" onclick="setTheme('ocean')">🌊 Ocean Blue</button><button class="theme-choice" onclick="setTheme('purple')">💜 Royal Purple</button><button class="theme-choice" onclick="setTheme('sunset')">🌺 Rose Pink</button><button class="theme-choice" onclick="setTheme('light')">☀ Silver Light</button><button class="theme-choice" onclick="logout()">⎋ Log out</button></div></div></header>
+<main>
+<div class="hero"><button type="button" class="syncbtn" id="syncBtn" onclick="manualSync()" aria-label="Sync"><span class="si" id="syncIcon">⟳</span><small id="syncText" data-noi18n>Sync</small></button><h2 id="greeting">Your habits. Your rhythm.</h2><p>Plan your actions, record your progress, and learn from your real performance.</p><div class="stats"><div class="stat"><b id="statToday">0</b><small>Due today</small></div><div class="stat"><b id="statDone">0%</b><small>Today's progress</small></div><div class="stat"><b id="statStreak">0</b><small>Best streak</small></div></div></div>
+<div class="actions"><button class="btn primary" onclick="openForm()">＋ Add New Habit</button><button class="btn" onclick="showTab('today')">☀ Today's Habits</button><button class="btn" onclick="showTab('performance')">▦ Habit Performance</button></div>
+<nav>
+<button class="tab active" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+<button class="tab" data-tab="today" onclick="showTab('today')">Today</button>
+<button class="tab" data-tab="performance" onclick="showTab('performance')">Performance</button>
+<button class="tab" data-tab="history" onclick="showTab('history')">History</button>
+<button class="tab" data-tab="recommendations" onclick="showTab('recommendations')">Recommendations</button>
+<button class="tab" data-tab="calendar" onclick="showTab('calendar')">Calendar</button>
+</nav>
+<section id="dashboard" class="section active"><div class="section-title"><h2>Your habits</h2><span class="muted" id="habitCount">0 habits</span></div><div id="habitList"></div></section>
+<section id="today" class="section"><div class="section-title"><h2>Today's Habits</h2><span class="muted" id="todayDate"></span></div><div id="todayList"></div></section>
+<section id="performance" class="section"><div class="section-title"><h2>Habit Performance</h2><span class="muted" id="perfSubtitle">Weekly view</span></div><div class="seg"><button class="seg-btn active" data-v="weekly" onclick="setPerfView('weekly')">Weekly</button><button class="seg-btn" data-v="monthly" onclick="setPerfView('monthly')">Monthly</button><button class="seg-btn" data-v="yearly" onclick="setPerfView('yearly')">Yearly</button></div><div class="pickers" id="perfPickers" style="display:none"><select id="perfMonthSel" aria-label="Month" onchange="perfMonth=Number(this.value);renderPerformance()"></select><select id="perfYearSel" aria-label="Year" onchange="perfYear=Number(this.value);renderPerformance()"></select></div><div id="perfBody"></div></section>
+<section id="history" class="section"><div class="section-title"><h2>Habit History</h2><span class="muted">Recorded occurrences</span></div><div id="historyList"></div></section>
+<section id="recommendations" class="section"><div class="section-title"><h2>Recommendations</h2><span class="muted">Based on your records</span></div><div class="inline" style="margin-bottom:10px"><select id="reviewPeriod" onchange="renderRecommendations()" style="max-width:180px"><option value="3">Last 3 days</option><option value="7" selected>Last 7 days</option><option value="14">Last 14 days</option><option value="21">Last 21 days</option><option value="30">Monthly (30 days)</option></select></div><div id="recommendationList"></div></section>
+<section id="calendar" class="section"><div class="section-title"><h2>Habit Calendar</h2></div><div class="inline" style="margin:4px 0 10px"><button class="btn ghost" id="hvToggle" onclick="toggleHabitView()">Habit view: Off</button></div><div id="hvBar" class="card" style="display:none"><label style="margin-top:0">Habit name</label><select id="hvSelect" onchange="hvSelect(this.value);$('hvName').value=this.options[this.selectedIndex]?this.options[this.selectedIndex].text:''"></select><input id="hvName" type="text" placeholder="Or type a habit name" oninput="hvType(this.value)" style="margin-top:8px" autocomplete="off"><div id="hvSummary" class="small" style="margin-top:8px"></div></div><div class="weeknav"><button class="btn ghost" onclick="changeMonth(-1)">‹ Previous</button><div class="weeklabel" id="monthLabel"></div><button class="btn ghost" onclick="changeMonth(1)">Next ›</button></div><div class="calendar" id="calendarGrid"></div><div id="calendarDetail" class="card" style="margin-top:12px">Select a date to view its habits.</div></section>
+</main>
+<div class="modal" id="profileModal"><div class="modalbox pf"><div id="pfMain"><h2>My profile</h2><div class="avatar big" id="avatarBig"></div>
+<div style="font-weight:700;font-size:17px" id="pfName"></div><div class="small" id="pfPhone"></div>
+<input type="file" id="pfFile" accept="image/*" style="display:none">
+<div class="row2"><button type="button" class="btn primary" onclick="$('pfFile').click()">📷 Upload photo</button><button type="button" class="btn" id="pfRemove" onclick="removePhoto()">Remove photo</button></div>
+<div class="small" id="pfMsg" style="margin-top:10px;min-height:16px"></div><hr>
+<div class="row2"><button type="button" class="btn" onclick="showPfPin()">🔑 Change PIN</button><button type="button" class="btn" onclick="logout()">⎋ Log out</button></div>
+<div class="modal-actions" style="margin-top:10px"><button type="button" class="btn ghost" onclick="closeProfile()">Close</button></div></div>
+<form id="pfPinView" hidden novalidate autocomplete="off"><h2>Change PIN</h2>
+<label for="pcOld">Current PIN</label><input id="pcOld" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+<label for="pcNew">New PIN (4–6 digits)</label><input id="pcNew" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+<label for="pcNew2">Confirm new PIN</label><input id="pcNew2" class="pinbox" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+<div class="small" id="pcMsg" style="margin-top:10px;min-height:16px"></div>
+<div class="row2"><button type="submit" class="btn primary">Save PIN</button><button type="button" class="btn" onclick="hidePfPin()">Cancel</button></div></form></div></div>
+<div class="modal" id="settingsModal"><div class="modalbox pf"><h2 id="stTitle"></h2>
+<div id="stLang"><button type="button" class="opt" data-lang="en"><span>English</span><span class="chk">✓</span></button><button type="button" class="opt" data-lang="am"><span>አማርኛ (Amharic)</span><span class="chk">✓</span></button></div>
+<div id="stCal"><button type="button" class="opt" data-cal="gregorian"><span>Gregorian calendar</span><span class="chk">✓</span></button><button type="button" class="opt" data-cal="ethiopian"><span>Ethiopian calendar</span><span class="chk">✓</span></button><div class="small" style="margin-top:10px">Dates, weeks, months and years across the app follow the calendar you choose.</div></div>
+<div class="modal-actions" style="margin-top:14px"><button type="button" class="btn ghost" onclick="closeSetting()">Close</button></div></div></div>
+<div class="idlewarn" id="idleWarn" role="alert"></div>
+<div class="modal" id="skipModal"><div class="modalbox"><h2 id="skipTitle">Skip</h2><div class="small" id="skipSub"></div><label>Time action was done (later than scheduled)</label><div class="form-grid" style="grid-template-columns:1fr 1fr 1fr"><select id="skipH" aria-label="Hour"></select><select id="skipM" aria-label="Minute"></select><select id="skipAP" aria-label="AM/PM"><option>AM</option><option>PM</option></select></div><label for="skipNote">Comment (optional)</label><textarea id="skipNote" rows="3" maxlength="300" placeholder="Why are you skipping?"></textarea><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeSkip()">Cancel</button><button type="button" class="btn primary" onclick="confirmSkip()">Skip</button></div></div></div>
+<div class="nametip" id="nameTip"></div>
+<footer>Private habit records are saved on this device · Lobstur Smart Habit</footer>
+<div class="modal" id="habitModal"><div class="modalbox"><h2 id="formTitle">Create a habit</h2><form id="habitForm">
+<input type="hidden" id="editId">
+<label>Habit name</label><input id="habitName" required maxlength="100" placeholder="Enter your own habit name">
+<label>Tasks / subtasks</label><div id="tasks"></div><button type="button" class="btn ghost" onclick="addTask()">＋ Add task</button>
+<div class="form-grid dates"><div><label>Start date</label><input type="date" id="startDate" required></div><div><label>End date (optional)</label><input type="date" id="endDate"></div></div>
+<label>Frequency</label><select id="frequency" onchange="toggleDays()"><option value="daily">Every Day</option><option value="once">Once</option><option value="selected">Selected Days (weekdays)</option><option value="dates">Selected Date</option><option value="except">All Dates Except</option><option value="custom">Custom Frequency</option></select>
+<div id="dayPicker"><label>Scheduled days</label><div class="days" id="days"></div></div>
+<div id="datePickerGroup" style="display:none"><label id="datePickerLabel">Select the exact scheduled dates</label><div class="inline"><input type="date" id="scheduleDate" style="flex:1"><button type="button" class="btn" onclick="addScheduleDate()">＋ Add date</button></div><div id="scheduleDateList" class="inline" style="margin-top:7px"></div><div class="small" id="datePickerHelp"></div></div><div id="exceptDayPicker" style="display:none;margin-top:10px">
+<label>Ethiopian calendar dates <span class="small">· apply to every month and year</span></label>
+<div class="seg" id="ethMode" style="grid-template-columns:1fr 1fr"><button type="button" class="seg-btn active" data-m="ex">✕ Without schedule</button><button type="button" class="seg-btn" data-m="inc">✓ Within schedule</button></div>
+<div class="small" id="ethHelp"></div>
+<div class="ethgrid" id="ethGrid"></div>
+<div class="ethsum" id="ethSum"></div>
+<label>Also exclude these weekdays</label><div class="days" id="exceptDays"></div>
+<div class="small">Weekdays and “without schedule” dates are skipped. “Within schedule” dates always stay scheduled, even on an excluded weekday.</div>
+<div id="legacyExcl" style="display:none"><label>Earlier one-off excluded dates</label><div id="legacyList" class="inline"></div></div>
+<div class="card" style="margin-top:12px;padding:12px"><label style="margin-top:0">Scheduled-day count (Ethiopian month)</label>
+<div class="weeknav" style="margin:4px 0"><button type="button" class="btn ghost" onclick="stepEthMonth(-1)" aria-label="Previous month">‹</button><div class="weeklabel" id="ethMonthLabel"></div><button type="button" class="btn ghost" onclick="stepEthMonth(1)" aria-label="Next month">›</button></div>
+<div class="stats" style="margin-top:6px"><div class="stat"><b id="monthEligible">0</b><small>Total eligible days</small></div><div class="stat"><b id="monthScheduled">0</b><small>Scheduled days</small></div><div class="stat"><b id="monthExcluded">0</b><small>Not scheduled days</small></div></div>
+<div class="small" id="monthlyScheduleNote" style="margin-top:8px"></div></div></div>
+<div id="customPicker" style="display:none"><label>Repeat every (number of days)</label><input id="interval" type="number" min="1" max="365" value="2"></div>
+<div class="form-grid"><div><label>Action time</label><input type="time" id="actionTime" value="07:00"></div><div><label>Completion deadline</label><input type="time" id="deadline" value="08:00"></div></div>
+<div class="form-grid"><div><label>Duration (minutes)</label><input type="number" id="duration" min="0" placeholder="Optional"></div><div><label>Reminder before action</label><select id="reminder"><option value="0">Off</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div></div>
+<div class="inline" style="margin-top:13px"><input type="checkbox" id="reminderOn"><label for="reminderOn">Enable browser reminder while app is open</label></div>
+<div class="modal-actions"><button type="button" class="btn ghost" onclick="closeForm()">Cancel</button><button type="submit" class="btn primary">Save Habit</button></div>
+</form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ================= Language + calendar settings ================= */
+const SETTINGS_KEY='lobstur_settings_v1';
+let settings={lang:'en',cal:'gregorian'};
+try{Object.assign(settings,JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'))}catch(e){}
+if(!['en','am'].includes(settings.lang))settings.lang='en';
+if(!['gregorian','ethiopian'].includes(settings.cal))settings.cal='gregorian';
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch(e){}}
+const I18N={am:{"Habit view": "የልማድ እይታ", "On": "በርቷል", "Off": "ጠፍቷል", "Comment": "አስተያየት", "Saved": "ተቀምጧል", "Open profile": "ፕሮፋይል ክፈት", "Lobstur the lobster mascot": "ሎብስተር የተባለው የሎብስተር ምልክት", "Build consistency, one action at a time": "ወጥነትን ይገንቡ፣ አንድ ተግባር በአንድ ጊዜ", "☰ Menu": "☰ ምናሌ", "🌐 Language": "🌐 ቋንቋ", "📅 Calendar": "📅 የቀን መቁጠሪያ", "🌿 Emerald": "🌿 ኤመራልድ", "🌊 Ocean Blue": "🌊 የውቅያኖስ ሰማያዊ", "💜 Royal Purple": "💜 ሮያል ሐምራዊ", "🌺 Rose Pink": "🌺 ሮዝ", "☀ Silver Light": "☀ ብርማ ብርሃን", "⎋ Log out": "⎋ ውጣ", "Your habits. Your rhythm.": "የእርስዎ ልምዶች። የእርስዎ ሪትም።", "Hi, {name}. Your habits. Your rhythm.": "ሰላም {name}። የእርስዎ ልምዶች። የእርስዎ ሪትም።", "Plan your actions, record your progress, and learn from your real performance.": "ተግባሮችዎን ያቅዱ፣ እድገትዎን ይመዝግቡ፣ ከእውነተኛ አፈጻጸምዎም ይማሩ።", "Due today": "ዛሬ የሚጠበቁ", "Today's progress": "የዛሬ እድገት", "Best streak": "ምርጥ ተከታታይ", "＋ Add New Habit": "＋ አዲስ ልምድ ጨምር", "☀ Today's Habits": "☀ የዛሬ ልምዶች", "▦ Habit Performance": "▦ የልምድ አፈጻጸም", "Dashboard": "ዳሽቦርድ", "Today": "ዛሬ", "Performance": "አፈጻጸም", "History": "ታሪክ", "Recommendations": "ምክሮች", "Calendar": "የቀን መቁጠሪያ", "Your habits": "የእርስዎ ልምዶች", "{n} habits": "{n} ልምዶች", "Today's Habits": "የዛሬ ልምዶች", "Habit Performance": "የልምድ አፈጻጸም", "Weekly view": "የሳምንት እይታ", "Monthly view": "የወር እይታ", "Yearly view": "የዓመት እይታ", "Weekly": "ሳምንታዊ", "Monthly": "ወርሃዊ", "Yearly": "ዓመታዊ", "Month": "ወር", "Year": "ዓመት", "Day": "ቀን", "Habit History": "የልምድ ታሪክ", "Recorded occurrences": "የተመዘገቡ ክስተቶች", "Based on your records": "በመዝገቦችዎ መሠረት", "Last 3 days": "ያለፉት 3 ቀናት", "Last 7 days": "ያለፉት 7 ቀናት", "Last 14 days": "ያለፉት 14 ቀናት", "Last 21 days": "ያለፉት 21 ቀናት", "Monthly (30 days)": "ወርሃዊ (30 ቀናት)", "Habit Calendar": "የልምድ የቀን መቁጠሪያ", "‹ Previous": "‹ ቀዳሚ", "Next ›": "ቀጣይ ›", "Select a date to view its habits.": "ልምዶቹን ለማየት ቀን ይምረጡ።", "Previous month": "ያለፈው ወር", "Next month": "ቀጣዩ ወር", "No habits scheduled for this date.": "ለዚህ ቀን የተያዘ ልምድ የለም።", "My profile": "የእኔ ፕሮፋይል", "📷 Upload photo": "📷 ፎቶ ስቀል", "Remove photo": "ፎቶ አስወግድ", "🔑 Change PIN": "🔑 ፒን ቀይር", "Close": "ዝጋ", "Change PIN": "ፒን ቀይር", "Current PIN": "አሁን ያለው ፒን", "New PIN (4–6 digits)": "አዲስ ፒን (4–6 አሃዞች)", "Confirm new PIN": "አዲሱን ፒን አረጋግጥ", "Save PIN": "ፒን አስቀምጥ", "Cancel": "ሰርዝ", "Photo removed.": "ፎቶ ተወግዷል።", "Please choose an image file.": "እባክዎ የምስል ፋይል ይምረጡ።", "Image is too large (max 15 MB).": "ምስሉ በጣም ትልቅ ነው (ቢበዛ 15 ሜባ)።", "Could not read that image.": "ምስሉን ማንበብ አልተቻለም።", "Could not open that image.": "ምስሉን መክፈት አልተቻለም።", "Photo updated ✓": "ፎቶ ተዘምኗል ✓", "Could not save the photo (storage full).": "ፎቶውን ማስቀመጥ አልተቻለም (ማከማቻ ሞልቷል)።", "Enter your current 4–6 digit PIN.": "አሁን ያለዎትን ባለ4–6 አሃዝ ፒን ያስገቡ።", "New PIN must be 4 to 6 digits.": "አዲሱ ፒን ከ4 እስከ 6 አሃዞች መሆን አለበት።", "New PINs do not match.": "አዲሶቹ ፒኖች አይመሳሰሉም።", "New PIN must be different from the current PIN.": "አዲሱ ፒን ከአሁኑ ፒን የተለየ መሆን አለበት።", "Current PIN is incorrect.": "አሁን ያለው ፒን ትክክል አይደለም።", "PIN changed ✓": "ፒን ተቀይሯል ✓", "Too many attempts. Try again in {n} seconds.": "ብዙ ሙከራዎች። ከ{n} ሰከንድ በኋላ እንደገና ይሞክሩ።", "Private habit records are saved on this device · Lobstur Smart Habit": "የግል የልምድ መዝገቦች በዚህ መሣሪያ ላይ ተቀምጠዋል · Lobstur Smart Habit", "Language": "ቋንቋ", "Gregorian calendar": "ግሪጎሪያን የቀን መቁጠሪያ", "Ethiopian calendar": "የኢትዮጵያ የቀን መቁጠሪያ", "Dates, weeks, months and years across the app follow the calendar you choose.": "በመተግበሪያው ውስጥ ያሉ ቀኖች፣ ሳምንታት፣ ወሮች እና ዓመታት የመረጡትን የቀን መቁጠሪያ ይከተላሉ።", "E.C.": "ዓ.ም", "Create a habit": "ልምድ ፍጠር", "Edit habit": "ልምድ አስተካክል", "Habit name": "የልምድ ስም", "Enter your own habit name": "የራስዎን የልምድ ስም ያስገቡ", "Tasks / subtasks": "ተግባራት / ንዑስ ተግባራት", "＋ Add task": "＋ ተግባር ጨምር", "Enter a task": "ተግባር ያስገቡ", "Remove task": "ተግባር አስወግድ", "Remove": "አስወግድ", "Start date": "የመጀመሪያ ቀን", "End date (optional)": "የመጨረሻ ቀን (አማራጭ)", "Frequency": "ድግግሞሽ", "Every Day": "በየቀኑ", "Once": "አንድ ጊዜ", "Selected Days (weekdays)": "የተመረጡ ቀናት (የሳምንት ቀናት)", "Selected Date": "የተመረጠ ቀን", "All Dates Except": "ከተመረጡት በስተቀር ሁሉም ቀናት", "Custom Frequency": "ብጁ ድግግሞሽ", "Scheduled days": "የተያዙ ቀናት", "Select the exact scheduled dates": "የተያዙትን ትክክለኛ ቀናት ይምረጡ", "＋ Add date": "＋ ቀን ጨምር", "Only dates added below will be scheduled.": "ከታች የተጨመሩ ቀናት ብቻ ይያዛሉ።", "Ethiopian calendar dates": "የኢትዮጵያ ዘመን አቆጣጠር ቀኖች", "· apply to every month and year": "· ለሁሉም ወርና ዓመት ይተገበራል", "✕ Without schedule": "✕ ያለ መርሐ ግብር", "✓ Within schedule": "✓ በመርሐ ግብር ውስጥ", "Without schedule": "ያለ መርሐ ግብር", "Within schedule": "በመርሐ ግብር ውስጥ", "none": "ምንም", "Tap day numbers that should NOT be scheduled. They are skipped in every Ethiopian month and year.": "መያዝ የሌለባቸውን የቀን ቁጥሮች ይንኩ። በሁሉም የኢትዮጵያ ወርና ዓመት ይዘለላሉ።", "Tap day numbers that must ALWAYS be scheduled in every Ethiopian month and year, even on an excluded weekday.": "በሁሉም የኢትዮጵያ ወርና ዓመት ሁልጊዜ መያዝ ያለባቸውን የቀን ቁጥሮች ይንኩ፣ በተገለለ የሳምንት ቀን ላይም ቢሆን።", "Also exclude these weekdays": "እነዚህን የሳምንት ቀናትም አግልል", "Weekdays and “without schedule” dates are skipped. “Within schedule” dates always stay scheduled, even on an excluded weekday.": "የሳምንት ቀናት እና “ያለ መርሐ ግብር” ቀኖች ይዘለላሉ። “በመርሐ ግብር ውስጥ” ያሉ ቀኖች በተገለለ የሳምንት ቀን ላይም ቢሆን ሁልጊዜ እንደተያዙ ይቆያሉ።", "Earlier one-off excluded dates": "ቀደም ሲል የተገለሉ ነጠላ ቀኖች", "Scheduled-day count (Ethiopian month)": "የተያዙ ቀናት ቆጠራ (የኢትዮጵያ ወር)", "Total eligible days": "ጠቅላላ ብቁ ቀናት", "Not scheduled days": "ያልተያዙ ቀናት", "{len} days ({first} to {last}). {outside} outside the habit's date range · {byDate} skipped by date · {byDay} skipped by weekday · {rest} kept by \"within schedule\".": "{len} ቀናት ({first} እስከ {last})። ከልምዱ የቀን ክልል ውጭ {outside} · በቀን የተዘለሉ {byDate} · በሳምንት ቀን የተዘለሉ {byDay} · በ“በመርሐ ግብር ውስጥ” የተጠበቁ {rest}።", "Repeat every (number of days)": "በየ (የቀናት ብዛት) ድገም", "Action time": "የተግባር ሰዓት", "Completion deadline": "የማጠናቀቂያ ገደብ", "Duration (minutes)": "ቆይታ (ደቂቃ)", "Optional": "አማራጭ", "Reminder before action": "ከተግባር በፊት ማስታወሻ", "Off": "ጠፍቷል", "5 minutes": "5 ደቂቃ", "10 minutes": "10 ደቂቃ", "15 minutes": "15 ደቂቃ", "30 minutes": "30 ደቂቃ", "60 minutes": "60 ደቂቃ", "Enable browser reminder while app is open": "መተግበሪያው ክፍት ሲሆን የአሳሽ ማስታወሻ አንቃ", "Save Habit": "ልምድ አስቀምጥ", "Mon": "ሰኞ", "Tue": "ማክሰ", "Wed": "ረቡዕ", "Thu": "ሐሙስ", "Fri": "አርብ", "Sat": "ቅዳሜ", "Sun": "እሁድ", "Choose at least one weekday.": "ቢያንስ አንድ የሳምንት ቀን ይምረጡ።", "Add at least one selected date.": "ቢያንስ አንድ የተመረጠ ቀን ይጨምሩ።", "Enter a habit name and start date.": "የልምድ ስም እና የመጀመሪያ ቀን ያስገቡ።", "End date cannot be before start date.": "የመጨረሻ ቀን ከመጀመሪያ ቀን በፊት መሆን አይችልም።", "Choose a date first.": "መጀመሪያ ቀን ይምረጡ።", "Archive this habit? Its history will be preserved.": "ይህን ልምድ በማህደር ልታስቀምጥ ነው? ታሪኩ ይጠበቃል።", "No dates added yet.": "እስካሁን ምንም ቀን አልተጨመረም።", "No habits created yet": "እስካሁን ምንም ልምድ አልተፈጠረም", "Create your first personal habit. Your dashboard will grow with your own goals.": "የመጀመሪያ የግል ልምድዎን ይፍጠሩ። ዳሽቦርድዎ ከራስዎ ግቦች ጋር ያድጋል።", "＋ Create your first habit": "＋ የመጀመሪያ ልምድዎን ይፍጠሩ", "No time set": "ሰዓት አልተቀመጠም", "{n} min": "{n} ደቂቃ", "Flexible duration": "ተለዋዋጭ ቆይታ", "{pct}% completion to date": "እስካሁን {pct}% ተጠናቋል", "Edit": "አስተካክል", "Archive": "በማህደር አስቀምጥ", "Completed": "ተጠናቋል", "Missed": "ያመለጠ", "Partially completed": "በከፊል ተጠናቋል", "Pending": "በመጠባበቅ ላይ", "Skipped": "ተዘሏል", "Not scheduled": "አልተያዘም", "No habits scheduled today": "ዛሬ የተያዘ ልምድ የለም", "Add a habit or enjoy your unscheduled day.": "ልምድ ይጨምሩ ወይም ያልተያዘውን ቀንዎን ይደሰቱ።", "Time not set": "ሰዓት አልተቀመጠም", "Deadline {t}": "ገደብ {t}", "Flexible": "ተለዋዋጭ", "✓ Complete": "✓ አጠናቅ", "Skip": "ዝለል", "Every day": "በየቀኑ", "Selected days": "የተመረጡ ቀናት", "Selected dates": "የተመረጡ ቀኖች", "All days except selected Ethiopian dates/weekdays": "ከተመረጡ የኢትዮጵያ ቀኖች/የሳምንት ቀናት በስተቀር ሁሉም ቀናት", "Every {n} days": "በየ {n} ቀናት", "First Week": "የመጀመሪያ ሳምንት", "Second Week": "ሁለተኛ ሳምንት", "Third Week": "ሦስተኛ ሳምንት", "Current Week": "የአሁኑ ሳምንት", "No habits in this week": "በዚህ ሳምንት ምንም ልምድ የለም", "Habit": "ልምድ", "Comp": "ተጠ.", "Miss": "ያመ.", "Partial": "ከፊል", "Success %": "ስኬት %", "Scheduled": "የተያዘ", "Sched.": "የተያዘ", "Success": "ስኬት", "Total": "ጠቅላላ", "Four-week summary": "የአራት ሳምንት ማጠቃለያ", "Weeks: {range}": "ሳምንታት: {range}", "Partial (kept separate): {n}": "ከፊል (ተለይቶ የተቆጠረ): {n}", "No habits to show": "የሚታይ ልምድ የለም", "Create a habit to see its weekly performance here.": "የሳምንት አፈጻጸሙን እዚህ ለማየት ልምድ ይፍጠሩ።", "No habits were active in {name}.": "በ{name} ውስጥ ንቁ ልምድ አልነበረም።", "Monthly summary": "ወርሃዊ ማጠቃለያ", "{n} scheduled occurrences this month. Success % = Comp ÷ (Comp + Miss). Pending, upcoming, skipped and unscheduled days are not counted as missed.": "በዚህ ወር {n} የተያዙ ክስተቶች። ስኬት % = ተጠ. ÷ (ተጠ. + ያመ.)። በመጠባበቅ ላይ ያሉ፣ የሚመጡ፣ የተዘለሉ እና ያልተያዙ ቀናት እንደ ያመለጠ አይቆጠሩም።", "Yearly performance {y}": "የዓመት አፈጻጸም {y}", "Overall yearly summary": "አጠቃላይ የዓመት ማጠቃለያ", "Success % = Comp ÷ (Comp + Miss).": "ስኬት % = ተጠ. ÷ (ተጠ. + ያመ.)።", "Month by month": "ወር በወር", "Tap a month to open its Monthly View.": "የወሩን እይታ ለመክፈት ወሩን ይንኩ።", "No history yet": "እስካሁን ታሪክ የለም", "Your completed and missed scheduled occurrences will appear here.": "የተጠናቀቁ እና ያመለጡ የተያዙ ክስተቶችዎ እዚህ ይታያሉ።", "Archived habit": "በማህደር የተቀመጠ ልምድ", "{p}% completion over the last {n} days. Your consistency is strong; keep the schedule that is working.": "ባለፉት {n} ቀናት {p}% ተጠናቋል። ወጥነትዎ ጠንካራ ነው፤ እየሰራ ያለውን መርሐ ግብር ይቀጥሉ።", "Try a smaller step: {name}": "ትንሽ እርምጃ ይሞክሩ: {name}", "{p}% completion. Consider adjusting the action time or reducing the duration to make this habit easier to complete.": "{p}% ተጠናቋል። ይህን ልምድ ለማጠናቀቅ ቀላል እንዲሆን የተግባሩን ሰዓት ማስተካከል ወይም ቆይታውን መቀነስ ያስቡበት።", "Building consistency: {name}": "ወጥነትን መገንባት: {name}", "{p}% completion. Review which days or times are hardest and adjust your schedule if needed.": "{p}% ተጠናቋል። የትኞቹ ቀናት ወይም ሰዓቶች ከባድ እንደሆኑ ይመርምሩ፣ ካስፈለገም መርሐ ግብርዎን ያስተካክሉ።", "Not enough recorded data yet": "እስካሁን በቂ የተመዘገበ መረጃ የለም", "Complete or miss some scheduled habits to receive recommendations based on your own history.": "በራስዎ ታሪክ ላይ የተመሠረቱ ምክሮችን ለማግኘት አንዳንድ የተያዙ ልምዶችን ያጠናቁ ወይም ይለፉ።", "Habit reminder": "የልምድ ማስታወሻ", "{name} starts in {n} minutes.": "{name} በ{n} ደቂቃ ውስጥ ይጀምራል።", "Logging out in {s} due to inactivity. Tap anywhere to stay signed in.": "እንቅስቃሴ ስለሌለ በ{s} ውስጥ ይወጣሉ። ገብተው ለመቆየት ማንኛውንም ቦታ ይንኩ።", "Session expired after {n} seconds of inactivity. Please log in again.": "ከ{n} ሰከንድ እንቅስቃሴ-አልባነት በኋላ ክፍለ ጊዜው አብቅቷል። እባክዎ እንደገና ይግቡ።", "Login": "መግቢያ", "Enter your mobile number to continue.": "ለመቀጠል የሞባይል ቁጥርዎን ያስገቡ።", "Mobile Number": "የሞባይል ቁጥር", "Next": "ቀጥል", "Don't have an account?": "መለያ የለዎትም?", "Create New Account": "አዲስ መለያ ፍጠር", "Enter your PIN": "ፒንዎን ያስገቡ", "PIN": "ፒን", "Forgot PIN?": "ፒን ረስተዋል?", "Log in": "ግባ", "Use a different number": "ሌላ ቁጥር ተጠቀም", "Reset your PIN": "ፒንዎን ዳግም ያስጀምሩ", "Security question": "የደህንነት ጥያቄ", "Your answer": "መልስዎ", "Reset PIN": "ፒን ዳግም አስጀምር", "Back to log in": "ወደ መግቢያ ተመለስ", "Create your account": "መለያዎን ይፍጠሩ", "Your records stay private on this device.": "መዝገቦችዎ በዚህ መሣሪያ ላይ ግላዊ ሆነው ይቆያሉ።", "Name": "ስም", "Your name": "ስምዎ", "Phone number": "ስልክ ቁጥር", "PIN (4–6 digits)": "ፒን (4–6 አሃዞች)", "Confirm PIN": "ፒን አረጋግጥ", "Security answer": "የደህንነት መልስ", "Used to reset your PIN": "ፒንዎን ዳግም ለማስጀመር ይጠቅማል", "Create account": "መለያ ፍጠር", "Already have an account?": "መለያ አለዎት?", "Hello, {name} · {phone}": "ሰላም {name} · {phone}", "Account: {phone}": "መለያ: {phone}", "What is your mother’s first name?": "የእናትዎ የመጀመሪያ ስም ማን ነው?", "What was the name of your first school?": "የመጀመሪያ ትምህርት ቤትዎ ስም ማን ነበር?", "What is the name of the town where you were born?": "የተወለዱበት ከተማ ስም ማን ነው?", "What was your childhood nickname?": "የልጅነት ቅጽል ስምዎ ማን ነበር?", "What is your favourite teacher’s name?": "የሚወዱት መምህርዎ ስም ማን ነው?", "Enter a valid phone number.": "ትክክለኛ ስልክ ቁጥር ያስገቡ።", "No account found for this number. Please sign up.": "ለዚህ ቁጥር መለያ አልተገኘም። እባክዎ ይመዝገቡ።", "Enter your 4–6 digit PIN.": "ባለ4–6 አሃዝ ፒንዎን ያስገቡ።", "Incorrect PIN.": "ፒን ትክክል አይደለም።", "Enter your name.": "ስምዎን ያስገቡ።", "PIN must be 4 to 6 digits.": "ፒን ከ4 እስከ 6 አሃዞች መሆን አለበት።", "PINs do not match.": "ፒኖቹ አይመሳሰሉም።", "Enter an answer to your security question.": "ለደህንነት ጥያቄዎ መልስ ያስገቡ።", "This phone number is already registered. Please log in.": "ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል። እባክዎ ይግቡ።", "That answer is not correct.": "ያ መልስ ትክክል አይደለም።", "PIN reset. Log in with your new PIN.": "ፒን ዳግም ተጀምሯል። በአዲሱ ፒንዎ ይግቡ።"}};
+function T(k,v){let d=I18N[settings.lang],s=(d&&d[k])||k;return v?s.replace(/\{(\w+)\}/g,(m,n)=>n in v?v[n]:m):s}
+const isEth=()=>settings.cal==='ethiopian';
+const GM={en:['January','February','March','April','May','June','July','August','September','October','November','December'],am:['ጃንዋሪ','ፌብሩዋሪ','ማርች','ኤፕሪል','ሜይ','ጁን','ጁላይ','ኦገስት','ሴፕቴምበር','ኦክቶበር','ኖቬምበር','ዲሴምበር']};
+const GMS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],am:['ጃን','ፌብ','ማር','ኤፕ','ሜይ','ጁን','ጁላ','ኦገ','ሴፕ','ኦክ','ኖቬ','ዲሴ']};
+const EM={en:['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miazia','Ginbot','Sene','Hamle','Nehase','Pagume'],am:['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜን']};
+const LK=()=>settings.lang==='am'?'am':'en';
+function emName(m1){return EM[LK()][m1-1]}
+function mName(m,short){if(isEth()){let n=EM[LK()][m];return short&&LK()==='en'?n.slice(0,3):n}return (short?GMS:GM)[LK()][m]}
+function dparts(isoS){let p=isoS.split('-').map(Number);if(isEth()){let e=jdnToEth(gregJdn(p[0],p[1],p[2]));return {y:e.y,m:e.m-1,d:e.d}}return {y:p[0],m:p[1]-1,d:p[2]}}
+function fmtDate(isoS){if(!isoS)return '';if(!isEth())return isoS;let p=dparts(isoS);return mName(p.m)+' '+p.d+', '+p.y}
+function curYM(){let p=dparts(iso(new Date()));return {y:p.y,m:p.m}}
+function monthsInYear(){return isEth()?13:12}
+function monthBounds(y,m){if(!isEth())return [y+'-'+pad2(m+1)+'-01',iso(new Date(y,m+1,0))];return [jdnIso(ethJdn(y,m+1,1)),jdnIso(ethJdn(y,m+1,ethMonthLen(y,m+1)))]}
+function yearBounds(y){return isEth()?[jdnIso(ethJdn(y,1,1)),jdnIso(ethJdn(y,13,ethMonthLen(y,13)))]:[y+'-01-01',y+'-12-31']}
+function monthLabel(y,m){return mName(m)+' '+y+(isEth()?' '+T('E.C.'):'')}
+const LEGACY='lobstur_smart_habit_v1';let STORE=LEGACY,currentUser=null;
+let comments={},habits=[],records=[],weekOffset=0,monthCursor=new Date(),selectedCalendarDate=iso(new Date()),recIdx=null;
+const dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function monday(d){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function uid(){return 'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function save(){recIdx=null;if(!currentUser)return;localStorage.setItem(STORE,JSON.stringify({habits,records,comments}));cloudPush()}
+function load(){recIdx=null;try{let d=JSON.parse(localStorage.getItem(STORE)||'{}');habits=d.habits||[];records=d.records||[];comments=d.comments||{}}catch(e){habits=[];records=[];comments={}}}
+function showTab(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));renderAll()}
+function occurrence(h,date){
+ if(date<h.start||(h.end&&date>h.end)||h.paused||h.archived)return false;
+ let d=parseDate(date),start=parseDate(h.start),dow=(d.getDay()+6)%7;
+ if(h.frequency==='once')return date===h.start;
+ if(h.frequency==='daily')return true;
+ if(h.frequency==='selected')return (h.days||[]).includes(dow);
+ if(h.frequency==='dates')return (h.selectedDates||[]).includes(date);
+ if(h.frequency==='except'){let r=exceptCalc(date,{ex:h.excludedEthDays,inc:h.includedEthDays,days:h.excludedDays,dates:h.excludedDates});return r==='on'||r==='restored'}
+ if(h.frequency==='custom'){let diff=Math.floor((d-start)/86400000);return diff>=0&&diff%(Number(h.interval)||1)===0}
+ return false;
+}
+function getRecord(hid,date){if(!recIdx){recIdx=new Map();records.forEach(r=>{let k=r.hid+'|'+r.date;if(!recIdx.has(k))recIdx.set(k,r)})}return recIdx.get(hid+'|'+date)}
+function status(h,date){
+ if(!occurrence(h,date))return 'na';
+ let r=getRecord(h.id,date);if(r?.status==='done')return 'done';if(r?.status==='skipped')return 'skipped';
+ if(r?.status==='missed')return 'missed';
+ if(r?.tasks?.length){let sk=r.taskSkips||{},n=r.tasks.filter(Boolean).length,k=r.tasks.filter((v,i)=>!v&&sk[i]).length;if(n>0&&n+k<r.tasks.length)return 'partial';if(n+k===r.tasks.length&&n>0)return 'done';if(n===0&&k>0&&k<r.tasks.length)return 'partial'}
+ let now=new Date(),today=iso(now);
+ if(date>today)return 'pending';
+ if(date<today)return 'missed';
+ let deadline=(h.deadline||'23:59').split(':').map(Number),due=new Date(now);due.setHours(deadline[0],deadline[1],0,0);
+ if(now>due)return 'missed';
+ return 'pending';
+}
+function markDone(h,date){let r=getRecord(h.id,date);if(!r){r={id:uid(),hid:h.id,date,status:'done',tasks:[]};records.push(r)}else r.status='done';delete r.skipTime;delete r.skipNote;r.completedAt=new Date().toISOString();save();renderAll()}
+function fmt12(hm){if(!hm)return '';let [h,m]=hm.split(':').map(Number),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
+function setSkipTime(hm){let [h,m]=hm.split(':').map(Number);$('skipH').value=String(h%12||12);$('skipM').value=String(m).padStart(2,'0');$('skipAP').value=h>=12?'PM':'AM'}
+function getSkipTime(){let h=Number($('skipH').value)%12;if($('skipAP').value==='PM')h+=12;return String(h).padStart(2,'0')+':'+$('skipM').value}
+function initSkipPickers(){if($('skipH').options.length)return;$('skipH').innerHTML=Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');$('skipM').innerHTML=Array.from({length:60},(_,i)=>`<option>${String(i).padStart(2,'0')}</option>`).join('')}
+function nowHM(){let d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function markSkipped(h,date,o){o=o||{};let r=getRecord(h.id,date);if(!r){r={id:uid(),hid:h.id,date,status:'skipped',tasks:[]};records.push(r)}else r.status='skipped';r.skipTime=o.time||nowHM();if(o.note)r.skipNote=o.note;else delete r.skipNote;save();renderAll()}
+let skipCtx=null;
+function openSkip(hid,date,ti){let h=habits.find(x=>x.id===hid);if(!h)return;skipCtx={hid,date,ti:(ti===undefined||ti===null||ti==='')?null:Number(ti)};let r=getRecord(hid,date),ts=skipCtx.ti!==null?(r?.taskSkips||{})[skipCtx.ti]:null;
+ $('skipTitle').textContent=T(skipCtx.ti!==null?'Skip task':'Skip habit');$('skipSub').textContent=skipCtx.ti!==null?h.name+' · '+(h.tasks||[])[skipCtx.ti]:h.name;
+ initSkipPickers();setSkipTime((skipCtx.ti!==null?ts?.time:r?.status==='skipped'?r.skipTime:'')||nowHM());$('skipNote').value=(skipCtx.ti!==null?ts?.note:r?.status==='skipped'?r.skipNote:'')||'';$('skipModal').classList.add('show')}
+function closeSkip(){$('skipModal').classList.remove('show');skipCtx=null}
+function confirmSkip(){if(!skipCtx)return;let c=skipCtx,h=habits.find(x=>x.id===c.hid),time=getSkipTime(),note=($('skipNote').value||'').trim();closeSkip();
+ if(c.ti===null)return markSkipped(h,c.date,{time,note});
+ let r=getRecord(c.hid,c.date);if(!r){r={id:uid(),hid:c.hid,date:c.date,status:'partial',tasks:[]};records.push(r)}
+ while(r.tasks.length<(h.tasks||[]).length)r.tasks.push(false);r.tasks[c.ti]=false;r.taskSkips=r.taskSkips||{};r.taskSkips[c.ti]={time,note,at:new Date().toISOString()};taskRecalc(h,r);save();renderAll()}
+function unskipTask(hid,date,i){let h=habits.find(x=>x.id===hid),r=getRecord(hid,date);if(!r||!r.taskSkips)return;delete r.taskSkips[i];taskRecalc(h,r);save();renderAll()}
+function taskRecalc(h,r){let n=(h.tasks||[]).length,sk=r.taskSkips||{},ok=0,skp=0;for(let i=0;i<n;i++){if(r.tasks[i])ok++;else if(sk[i])skp++}
+ if(n&&ok+skp===n){if(ok>0){r.status='done';r.completedAt=r.completedAt||new Date().toISOString()}else r.status='skipped'}else r.status='partial'}
+function skipInfoHTML(r){if(!r||r.status!=='skipped')return '';return `<div class="small" style="margin-top:6px">↷ ${esc(T('Skipped'))}${r.skipTime?' · '+esc(T('at {t}',{t:fmt12(r.skipTime)})):''}${r.skipNote?' · 💬 '+esc(r.skipNote):''}</div>`}
+function taskSkipsHTML(h,r){let sk=r?.taskSkips||{},out='';Object.keys(sk).forEach(i=>{let t=sk[i];out+=`<div class="small" style="margin-top:4px">↷ ${esc((h.tasks||[])[i]||'')} · ${esc(T('at {t}',{t:fmt12(t.time)}))}${t.note?' · 💬 '+esc(t.note):''}</div>`});return out}
+function markMissed(h,date){let r=getRecord(h.id,date);if(!r){r={id:uid(),hid:h.id,date,status:'missed',tasks:[]};records.push(r)}else{r.status='missed';delete r.completedAt;delete r.skipTime;delete r.skipNote}save();renderAll()}
+function statusHTML(s){const c={done:['yes','✓'],missed:['no','✕'],partial:['partial','◐'],pending:['wait','◷'],skipped:['na','↷']}[s]||['na','–'];return `<span class="mark ${c[0]}" title="${esc(statusName(s))}">${c[1]}</span>`}
+function statusName(s){return T(({done:'Completed',missed:'Missed',partial:'Partially completed',pending:'Pending',skipped:'Skipped',na:'Not scheduled'})[s]||s)}
+function shortName(n){let max=innerWidth<380?10:17;if(n.length<=max)return n;let words=n.trim().split(/\s+/);let ab=words.map((w,i)=>i===0?w.slice(0,Math.max(2,Math.floor(max/words.length))):w[0].toUpperCase()+'.').join(' ');return ab.length<=max?ab:n.slice(0,max-1)+'…'}
+function renderDashboard(){let active=habits.filter(h=>!h.archived);$('habitCount').textContent=T('{n} habits',{n:active.length});let list=$('habitList');if(!active.length){list.innerHTML='<div class="empty"><b>'+T('No habits created yet')+'</b>'+T('Create your first personal habit. Your dashboard will grow with your own goals.')+'<br><br><button class="btn primary" onclick="openForm()">'+T('＋ Create your first habit')+'</button></div>';return}
+ list.innerHTML=active.map(h=>{let today=iso(new Date()),s=status(h,today),pct=habitPct(h);return `<div class="card"><div class="row"><div style="min-width:0"><h3>${esc(h.name)}</h3><div class="small">${esc(freqText(h))} · ${h.time||T('No time set')} · ${h.duration? T('{n} min',{n:h.duration}):T('Flexible duration')}</div></div><span class="pill ${s==='done'?'done':s==='missed'?'missed':'pending'}">${statusName(s)}</span></div><div class="progress"><span style="width:${pct}%"></span></div><div class="row"><span class="small">${T('{pct}% completion to date',{pct})}</span><div class="inline"><button class="btn ghost" onclick="editHabit('${h.id}')">${T('Edit')}</button><button class="btn ghost" onclick="archiveHabit('${h.id}')">${T('Archive')}</button></div></div></div>`}).join('')}
+function renderToday(){let date=iso(new Date());$('todayDate').textContent=isEth()?ethName(ethOf(date))+' '+T('E.C.'):date;let arr=habits.filter(h=>occurrence(h,date)&&!h.archived);$('statToday').textContent=arr.length;let done=arr.filter(h=>status(h,date)==='done').length;$('statDone').textContent=(arr.length?Math.round(done/arr.length*100):0)+'%';if(!arr.length){$('todayList').innerHTML='<div class="empty"><b>'+T('No habits scheduled today')+'</b>'+T('Add a habit or enjoy your unscheduled day.')+'</div>';return}
+ $('todayList').innerHTML=arr.map(h=>{let s=status(h,date),tasks=h.tasks||[];let r=getRecord(h.id,date);return `<div class="card"><div class="row"><div><h3>${esc(h.name)}</h3><div class="small">${h.time||T('Time not set')} · ${T('Deadline {t}',{t:h.deadline||'23:59'})} · ${h.duration?T('{n} min',{n:h.duration}):T('Flexible')}</div></div><span class="pill ${s==='done'?'done':s==='missed'?'missed':'pending'}">${statusName(s)}</span></div>${tasks.length?'<div style="margin-top:10px">'+tasks.map((t,i)=>`<div class="inline" style="margin:6px 0"><input type="checkbox" ${r?.tasks?.[i]?'checked':''} onchange="toggleTask('${h.id}','${date}',${i},this.checked)"><span style="font-size:12px;${r?.taskSkips?.[i]?'text-decoration:line-through;opacity:.6':''}">${esc(t)}</span>${r?.taskSkips?.[i]?`<button class="btn ghost" style="padding:3px 8px;font-size:10px" onclick="unskipTask('${h.id}','${date}',${i})">${T('Undo skip')}</button>`:`<button class="btn ghost" style="padding:3px 8px;font-size:10px" onclick="openSkip('${h.id}','${date}',${i})">↷ ${T('Skip')}</button>`}</div>`).join('')+taskSkipsHTML(h,r)+'</div>':''}<div class="inline" style="margin-top:10px"><button class="btn primary" onclick="markDone(habits.find(x=>x.id==='${h.id}'),'${date}')">${T('✓ Complete')}</button><button class="btn ghost" onclick="openSkip('${h.id}','${date}')">${T('Skip')}</button><button class="btn ghost" style="color:#ff9b8f;border-color:rgba(255,155,143,.45)" onclick="markMissed(habits.find(x=>x.id==='${h.id}'),'${date}')">${T('Missed')}</button></div>${skipInfoHTML(r)}</div></div>`}).join('')}
+function toggleTask(hid,date,i,val){let h=habits.find(x=>x.id===hid),r=getRecord(hid,date);if(!r){r={id:uid(),hid,date,status:'partial',tasks:Array((h.tasks||[]).length).fill(false)};records.push(r)}while(r.tasks.length<(h.tasks||[]).length)r.tasks.push(false);r.tasks[i]=val;if(val&&r.taskSkips)delete r.taskSkips[i];taskRecalc(h,r);if(r.status==='done')r.completedAt=new Date().toISOString();save();renderToday();renderHeader()}
+let perfView='weekly',perfYear=0,perfMonth=0,calCursor={y:0,m:0};
+function resetCalState(){let c=curYM();perfYear=c.y;perfMonth=c.m;let p=dparts(selectedCalendarDate||iso(new Date()));calCursor={y:p.y,m:p.m}}
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const weekTitles=['First Week','Second Week','Third Week','Current Week'];
+/* ---- Shared performance engine: Weekly, Monthly and Yearly all use countRange() + status() ---- */
+function newCounts(){return {sched:0,done:0,missed:0,partial:0,skipped:0,pending:0}}
+function addCounts(a,b){for(let k in b)a[k]+=b[k];return a}
+function countRange(h,fromISO,toISO){let c=newCounts();let a=fromISO<h.start?h.start:fromISO,b=(h.end&&h.end<toISO)?h.end:toISO;if(a>b)return c;
+ for(let d=parseDate(a),e=parseDate(b);d<=e;d=addDays(d,1)){let date=iso(d);if(!occurrence(h,date))continue;c.sched++;let s=status(h,date);if(s in c)c[s]++}return c}
+function perfHabits(fromISO,toISO){return habits.filter(h=>!h.archived&&h.start<=toISO&&(!h.end||h.end>=fromISO))}
+function successPct(c){let t=c.done+c.missed;return t?Math.round(c.done/t*100):0}
+function pad2(n){return String(n).padStart(2,'0')}
+function fmtDay(d){let p=dparts(iso(d));return p.d+' '+mName(p.m,true)}
+function fmtRange(a,b){let pa=dparts(iso(a)),pb=dparts(iso(b));return pa.y!==pb.y?fmtDay(a)+' '+pa.y+' – '+fmtDay(b)+' '+pb.y:fmtDay(a)+' – '+fmtDay(b)+' '+pb.y}
+function nameCell(h){return `<td class="hname" data-hid="${esc(h.id)}" title="${esc(h.name)}">${esc(shortName(h.name))}</td>`}
+function showName(id){let h=habits.find(x=>x.id===id);if(!h)return;let t=$('nameTip');t.textContent=h.name;t.classList.add('show');clearTimeout(showName.t);showName.t=setTimeout(()=>t.classList.remove('show'),3000)}
+document.addEventListener('click',e=>{let t=e.target.closest&&e.target.closest('[data-hid]');if(t)showName(t.dataset.hid)});
+function setPerfView(v){perfView=v;renderPerformance()}
+function openMonth(m){perfMonth=m;perfView='monthly';renderPerformance()}
+function noHabits(msg){return `<div class="empty"><b>${T('No habits to show')}</b>${msg}</div>`}
+function weeklyHTML(){
+ let m=monday(new Date()),starts=[3,2,1,0].map(n=>addDays(m,-7*n)),from=iso(starts[0]),to=iso(addDays(starts[3],6));
+ let all=perfHabits(from,to),totals={};all.forEach(h=>totals[h.id]=newCounts());let html='';
+ starts.forEach((st,w)=>{let en=addDays(st,6),fs=iso(st),fe=iso(en),arr=perfHabits(fs,fe);
+  html+=`<div class="card weekcard"><div class="row weekhead"><b>${T(weekTitles[w])}</b><span class="small">${fmtRange(st,en)}</span></div>`;
+  if(!arr.length){html+='<div class="small" style="padding:14px;text-align:center">'+T('No habits in this week')+'</div></div>';return}
+  html+='<div class="performance-wrap"><table class="performance"><thead><tr><th>'+T('Habit')+'</th>'+dayNames.map((d,i)=>{let x=dparts(iso(addDays(st,i)));return `<th>${T(d)}<span class="date">${pad2(x.m+1)}/${pad2(x.d)}</span></th>`}).join('')+'<th>'+T('Comp')+'</th></tr></thead><tbody>';
+  arr.forEach(h=>{html+='<tr>'+nameCell(h);for(let i=0;i<7;i++)html+=`<td>${statusHTML(status(h,iso(addDays(st,i))))}</td>`;let c=countRange(h,fs,fe);addCounts(totals[h.id],c);html+=`<td class="comp">${c.done}</td></tr>`});
+  html+='</tbody></table></div></div>'});
+ if(!all.length)return noHabits(T('Create a habit to see its weekly performance here.'));
+ let T0=newCounts();
+ html+='<div class="card" style="padding:9px"><h3 style="margin-left:4px">'+T('Four-week summary')+'</h3><table class="sumtable habits"><thead><tr><th>'+T('Habit')+'</th><th>'+T('Comp')+'</th><th>'+T('Miss')+'</th></tr></thead><tbody>';
+ all.forEach(h=>{let c=totals[h.id];addCounts(T0,c);html+=`<tr>${nameCell(h)}<td class="yes"><b>${c.done}</b></td><td class="no"><b>${c.missed}</b></td></tr>`});
+ html+=`<tr class="total"><td>${T('Total')}</td><td>${T0.done}</td><td>${T0.missed}</td></tr></tbody></table><div class="small legend"><span>${T('Weeks: {range}',{range:fmtRange(starts[0],addDays(starts[3],6))})}</span><span>${T('Partial (kept separate): {n}',{n:T0.partial})}</span></div></div>`;
+ html+=`<div class="card legend small" style="padding:9px"><span><span class="yes">✓</span> ${T('Completed')}</span><span><span class="no">✕</span> ${T('Missed')}</span><span><span class="na">–</span> ${T('Not scheduled')}</span><span><span class="wait">◷</span> ${T('Pending')}</span><span><span class="partial">◐</span> ${T('Partial')}</span></div>`;
+ return html}
+function monthlyHTML(){
+ let y=perfYear,m=perfMonth,[from,to]=monthBounds(y,m),arr=perfHabits(from,to),ml=monthLabel(y,m);
+ if(!arr.length)return noHabits(T('No habits were active in {name}.',{name:ml}));
+ let T0=newCounts(),html='<div class="card" style="padding:9px"><h3 style="margin-left:4px">'+ml+'</h3><table class="sumtable mtable"><thead><tr><th>'+T('Habit')+'</th><th><span class="lg">'+T('Scheduled')+'</span><span class="sm">'+T('Sched.')+'</span></th><th>'+T('Comp')+'</th><th>'+T('Miss')+'</th><th>'+T('Partial')+'</th><th>'+T('Success %')+'</th></tr></thead><tbody>';
+ arr.forEach(h=>{let c=countRange(h,from,to);addCounts(T0,c);html+=`<tr>${nameCell(h)}<td>${c.sched}</td><td class="yes"><b>${c.done}</b></td><td class="no"><b>${c.missed}</b></td><td class="partial">${c.partial}</td><td>${successPct(c)}%</td></tr>`});
+ html+='</tbody></table></div>';
+ html+=`<div class="card"><h3>${T('Monthly summary')}</h3><div class="stats four"><div class="stat"><b>${T0.done}</b><small>${T('Completed')}</small></div><div class="stat"><b>${T0.missed}</b><small>${T('Missed')}</small></div><div class="stat"><b>${T0.partial}</b><small>${T('Partial')}</small></div><div class="stat"><b>${successPct(T0)}%</b><small>${T('Success')}</small></div></div><p class="small">${T('{n} scheduled occurrences this month. Success % = Comp ÷ (Comp + Miss). Pending, upcoming, skipped and unscheduled days are not counted as missed.',{n:T0.sched})}</p></div>`;
+ return html}
+function yearlyHTML(){
+ let y=perfYear,[from,to]=yearBounds(y),arr=perfHabits(from,to),yl=y+(isEth()?' '+T('E.C.'):'');
+ if(!arr.length)return noHabits(T('No habits were active in {name}.',{name:yl}));
+ let T0=newCounts(),html='<div class="card" style="padding:9px"><h3 style="margin-left:4px">'+T('Yearly performance {y}',{y:yl})+'</h3><table class="sumtable habits"><thead><tr><th>'+T('Habit')+'</th><th>'+T('Comp')+'</th><th>'+T('Miss')+'</th></tr></thead><tbody>';
+ arr.forEach(h=>{let c=countRange(h,from,to);addCounts(T0,c);html+=`<tr>${nameCell(h)}<td class="yes"><b>${c.done}</b></td><td class="no"><b>${c.missed}</b></td></tr>`});
+ html+='</tbody></table></div>';
+ html+=`<div class="card"><h3>${T('Overall yearly summary')}</h3><div class="stats four"><div class="stat"><b>${T0.done}</b><small>${T('Completed')}</small></div><div class="stat"><b>${T0.missed}</b><small>${T('Missed')}</small></div><div class="stat"><b>${T0.partial}</b><small>${T('Partial')}</small></div><div class="stat"><b>${successPct(T0)}%</b><small>${T('Success')}</small></div></div><p class="small">${T('Success % = Comp ÷ (Comp + Miss).')}</p></div>`;
+ html+='<div class="card" style="padding:9px"><h3 style="margin-left:4px">'+T('Month by month')+'</h3><table class="sumtable ytable"><thead><tr><th>'+T('Month')+'</th><th>'+T('Comp')+'</th><th>'+T('Miss')+'</th><th>'+T('Success %')+'</th></tr></thead><tbody>';
+ for(let m=0;m<monthsInYear();m++){let [mf,mt]=monthBounds(y,m),c=newCounts();arr.forEach(h=>addCounts(c,countRange(h,mf,mt)));html+=`<tr><td><button class="linkbtn" onclick="openMonth(${m})">${esc(mName(m))} ›</button></td><td class="yes"><b>${c.done}</b></td><td class="no"><b>${c.missed}</b></td><td>${successPct(c)}%</td></tr>`}
+ html+='</tbody></table><div class="small" style="padding:7px 4px">'+T('Tap a month to open its Monthly View.')+'</div></div>';
+ return html}
+function fillPerfSelectors(){let ms=$('perfMonthSel'),ys=$('perfYearSel'),cy=curYM().y;
+ let mk=settings.lang+settings.cal;if(ms.dataset.k!==mk){ms.innerHTML=Array.from({length:monthsInYear()},(_,i)=>`<option value="${i}">${esc(mName(i))}</option>`).join('');ms.dataset.k=mk}
+ let minY=Math.min(cy,perfYear,...habits.map(h=>h.start?dparts(h.start).y:cy)),maxY=Math.max(cy,perfYear);
+ let rk=minY+'-'+maxY+settings.cal;if(ys.dataset.range!==rk){let opts='';for(let y=maxY;y>=minY;y--)opts+=`<option value="${y}">${y}</option>`;ys.innerHTML=opts;ys.dataset.range=rk}
+ ms.value=perfMonth;ys.value=perfYear;ms.setAttribute('aria-label',T('Month'));ys.setAttribute('aria-label',T('Year'))}
+function renderPerformance(){
+ document.querySelectorAll('#performance .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===perfView));
+ $('perfSubtitle').textContent=T(({weekly:'Weekly view',monthly:'Monthly view',yearly:'Yearly view'})[perfView]);
+ let showPick=perfView!=='weekly';$('perfPickers').style.display=showPick?'flex':'none';$('perfMonthSel').style.display=perfView==='monthly'?'':'none';if(showPick)fillPerfSelectors();
+ $('perfBody').innerHTML=perfView==='weekly'?weeklyHTML():perfView==='monthly'?monthlyHTML():yearlyHTML()}
+function habitPct(h){let due=records.filter(r=>r.hid===h.id&&['done','missed','partial'].includes(r.status));if(!due.length)return 0;return Math.round(due.filter(r=>r.status==='done').length/due.length*100)}
+function streak(h){let ds=[];let now=new Date();for(let i=0;i<365;i++){let d=iso(addDays(now,-i));if(occurrence(h,d))ds.push({d,s:status(h,d)})}let count=0,best=0;let sorted=ds.reverse();for(let x of sorted){if(x.s==='done'){count++;best=Math.max(best,count)}else if(x.s==='missed'){count=0}}return {current:count,best}}
+function renderHistory(){let rows=records.slice().sort((a,b)=>b.date.localeCompare(a.date));if(!rows.length){$('historyList').innerHTML='<div class="empty"><b>'+T('No history yet')+'</b>'+T('Your completed and missed scheduled occurrences will appear here.')+'</div>';return}$('historyList').innerHTML=rows.map(r=>{let h=habits.find(x=>x.id===r.hid);return `<div class="card"><div class="row"><div><b style="font-size:13px">${esc(h?.name||T('Archived habit'))}</b><div class="small">${esc(fmtDate(r.date))}</div></div>${statusHTML(r.status)} <span class="small">${statusName(r.status)}</span></div></div>`}).join('')}
+function renderRecommendations(){let n=Number($('reviewPeriod').value),from=iso(addDays(new Date(),-(n-1))),to=iso(new Date());let rec=[];habits.filter(h=>!h.archived).forEach(h=>{let due=records.filter(r=>r.hid===h.id&&r.date>=from&&r.date<=to&&['done','missed','partial'].includes(r.status));if(!due.length)return;let p=Math.round(due.filter(r=>r.status==='done').length/due.length*100);if(p>=80)rec.push(`<div class="card"><h3>✦ ${esc(h.name)}</h3><p class="small">${T('{p}% completion over the last {n} days. Your consistency is strong; keep the schedule that is working.',{p,n})}</p></div>`);else if(p<50)rec.push(`<div class="card"><h3>${esc(T('Try a smaller step: {name}',{name:h.name}))}</h3><p class="small">${T('{p}% completion. Consider adjusting the action time or reducing the duration to make this habit easier to complete.',{p})}</p></div>`);else rec.push(`<div class="card"><h3>${esc(T('Building consistency: {name}',{name:h.name}))}</h3><p class="small">${T('{p}% completion. Review which days or times are hardest and adjust your schedule if needed.',{p})}</p></div>`)});$('recommendationList').innerHTML=rec.length?rec.join(''):'<div class="empty"><b>'+T('Not enough recorded data yet')+'</b>'+T('Complete or miss some scheduled habits to receive recommendations based on your own history.')+'</div>'}
+let hv={on:false,hid:''},hvFor=null;
+function hvKey(){return STORE+'_hv'}
+function hvEnsure(){if(hvFor!==STORE){hvFor=STORE;try{hv=Object.assign({on:false,hid:''},JSON.parse(localStorage.getItem(hvKey())||'{}'))}catch(e){hv={on:false,hid:''}}}}
+function hvSave(){try{localStorage.setItem(hvKey(),JSON.stringify(hv))}catch(e){}}
+function hvHabit(){return habits.find(h=>!h.archived&&h.id===hv.hid)||null}
+function toggleHabitView(){hvEnsure();hv.on=!hv.on;if(hv.on&&!hvHabit()){let a=habits.filter(h=>!h.archived);hv.hid=a[0]?a[0].id:''}hvSave();renderCalendar()}
+function hvSelect(id){hvEnsure();hv.hid=id;hvSave();renderCalendar()}
+function hvType(txt){hvEnsure();txt=(txt||'').trim().toLowerCase();if(!txt)return;let a=habits.filter(h=>!h.archived),nm=h=>h.name.toLowerCase(),m=a.find(h=>nm(h)===txt)||a.find(h=>nm(h).startsWith(txt))||a.find(h=>nm(h).includes(txt));if(m&&m.id!==hv.hid){hv.hid=m.id;hvSave();renderCalendar()}}
+function renderHvBar(first,last){hvEnsure();let on=hv.on,tg=$('hvToggle');tg.textContent=T('Habit view')+': '+T(on?'On':'Off');tg.classList.toggle('primary',on);$('hvBar').style.display=on?'block':'none';if(!on)return;let a=habits.filter(h=>!h.archived),sel=$('hvSelect');sel.innerHTML=a.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');if(!a.length){$('hvSummary').textContent=T('No habits created yet');return}if(!hvHabit()){hv.hid=a[0].id;hvSave()}sel.value=hv.hid;let h=hvHabit(),c=countRange(h,first,last);$('hvSummary').innerHTML=`<div style="font-size:14px;font-weight:700;color:var(--white)">${esc(h.name)}</div><div style="font-size:14px;margin-top:6px">✅ ${esc(T('Success'))} = <b>${c.done}</b></div><div style="font-size:14px;margin-top:3px">❌ ${esc(T('Missed'))} = <b>${c.missed}</b></div><div style="font-size:14px;margin-top:3px">📊 ${esc(T('Success rate'))} = <b>${successPct(c)}%</b></div>`}
+function commentBox(key){let c=comments[key];return `<div style="margin-top:12px"><label style="margin-top:0">${esc(T('Comment'))}</label><textarea id="cmText" rows="3" maxlength="500" placeholder="${esc(T('Write a comment for this day…'))}">${esc(c?c.text:'')}</textarea><div class="inline" style="margin-top:6px"><button class="btn primary" style="padding:8px 14px;font-size:12px" onclick="saveComment('${key}')">${esc(T('Save'))}</button>${c?`<button class="btn ghost" style="padding:8px 14px;font-size:12px" onclick="deleteComment('${key}')">${esc(T('Delete'))}</button>`:''}<span class="small" id="cmMsg"></span></div></div>`}
+function saveComment(key){let t=($('cmText').value||'').trim();if(t)comments[key]={text:t,at:new Date().toISOString()};else delete comments[key];save();renderCalendar();let m=$('cmMsg');if(m)m.textContent=T('Saved')}
+function deleteComment(key){delete comments[key];save();renderCalendar()}
+function renderCalendar(){hvEnsure();let c=calCursor,[first,last]=monthBounds(c.y,c.m);$('monthLabel').textContent=monthLabel(c.y,c.m);
+ let offset=(parseDate(first).getDay()+6)%7,html=dayNames.map(x=>`<div class="calhead">${esc(T(x))}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';
+ let hh=hv.on?hvHabit():null,todayIso=iso(new Date()),n=0;for(let d=parseDate(first),e=parseDate(last);d<=e;d=addDays(d,1)){n++;let date=iso(d),inner='',hasC;
+  if(hv.on){hasC=!!(hh&&comments[hh.id+'|'+date]);if(hh&&occurrence(hh,date)){let s=status(hh,date),mk={done:'✅',missed:'❌',partial:'◐',skipped:'↷',pending:'·'}[s]||'';let rr=getRecord(hh.id,date);inner=`<div style="font-size:17px;line-height:1.25">${mk}</div>${s==='skipped'&&rr?.skipTime?`<div style="font-size:9px;line-height:1;color:var(--muted)">${esc(fmt12(rr.skipTime))}</div>`:''}`}}
+  else{hasC=Object.keys(comments).some(k=>k.endsWith('|'+date));let scheduled=habits.filter(h=>occurrence(h,date)),done=scheduled.filter(h=>status(h,date)==='done').length;inner=scheduled.length?`<div class="dot" style="background:${done===scheduled.length?'#65e0a3':scheduled.some(h=>status(h,date)==='missed')?'#ff7b72':'#d6b76b'}"></div>`:''}
+  html+=`<div class="calcell ${date===todayIso?'today':''}" onclick="selectCalendar('${date}')"><div>${n}</div>${inner}${hasC?'<div style="font-size:9px;line-height:1">💬</div>':''}</div>`}
+ $('calendarGrid').innerHTML=html;renderHvBar(first,last);selectCalendar(selectedCalendarDate,false)}
+function selectCalendar(date,rerender=true){hvEnsure();selectedCalendarDate=date;let can=date<=iso(new Date()),head=`<b>${esc(fmtDate(date))}${isEth()?' '+esc(T('E.C.')):''}</b>`,
+ btns=h=>{const b=(fn,label,extra)=>`<button class="btn ghost" style="padding:5px 9px;font-size:11px${extra||''}" onclick="${fn}(habits.find(x=>x.id==='${h.id}'),'${date}')">${label}</button>`;return can?`<div class="inline" style="margin-top:6px">${b('markDone',T('✓ Complete'))}<button class="btn ghost" style="padding:5px 9px;font-size:11px" onclick="openSkip('${h.id}','${date}')">${T('Skip')}</button>${b('markMissed',T('Missed'),';color:#ff9b8f;border-color:rgba(255,155,143,.45)')}</div>`:''},html;
+ if(hv.on){let h=hvHabit();if(!h)html=head+'<p class="small">'+T('Select a habit above.')+'</p>';else if(!occurrence(h,date))html=head+`<p class="small">${esc(h.name)} · ${esc(T('Not scheduled'))}</p>`+commentBox(h.id+'|'+date);else{let s=status(h,date);html=head+`<div class="row" style="margin-top:9px"><span style="font-size:12px">${esc(h.name)}</span><span>${{done:'✅ ',missed:'❌ '}[s]||''}${statusHTML(s)}</span></div>${taskSkipsHTML(h,getRecord(h.id,date))}`+skipInfoHTML(getRecord(h.id,date))+btns(h)+commentBox(h.id+'|'+date)}}
+ else{let arr=habits.filter(h=>occurrence(h,date)),notes=arr.filter(h=>comments[h.id+'|'+date]).map(h=>`<div class="small" style="margin-top:6px">💬 ${esc(h.name)}: ${esc(comments[h.id+'|'+date].text)}</div>`).join('');
+  html=head+(arr.length?arr.map(h=>{const s=status(h,date);return `<div style="margin-top:10px"><div class="row"><span style="font-size:12px">${esc(h.name)}</span>${statusHTML(s)}</div>${skipInfoHTML(getRecord(h.id,date))}${taskSkipsHTML(h,getRecord(h.id,date))}${btns(h)}</div>`}).join(''):'<p class="small">'+T('No habits scheduled for this date.')+'</p>')+notes+commentBox('*|'+date)}
+ $('calendarDetail').innerHTML=html}
+function changeMonth(n){let c=calCursor,mm=monthsInYear();c.m+=n;while(c.m>=mm){c.m-=mm;c.y++}while(c.m<0){c.m+=mm;c.y--}renderCalendar()}
+function renderHeader(){let all=habits.filter(h=>!h.archived),scores=all.map(h=>streak(h).best);$('statStreak').textContent=scores.length?Math.max(...scores):0}
+function recordExpiredOccurrences(){let ch=false,today=iso(new Date());habits.filter(h=>!h.archived&&!h.paused).forEach(h=>{let start=parseDate(h.start),end=parseDate(today);let span=Math.min(3650,Math.max(0,Math.floor((end-start)/86400000)));for(let i=0;i<=span;i++){let date=iso(addDays(start,i));if(!occurrence(h,date)||getRecord(h.id,date))continue;let s=status(h,date);if(s==='missed'){records.push({id:uid(),hid:h.id,date,status:'missed',tasks:[]});ch=true}}});if(ch)save()}
+function renderAll(){recordExpiredOccurrences();renderDashboard();renderToday();renderPerformance();renderHistory();renderRecommendations();renderCalendar();renderHeader()}
+function freqText(h){return T(h.frequency==='daily'?'Every day':h.frequency==='once'?'Once':h.frequency==='selected'?'Selected days':h.frequency==='dates'?'Selected dates':h.frequency==='except'?'All days except selected Ethiopian dates/weekdays':'Every {n} days',{n:h.interval})}
+function openForm(h=null){$('habitForm').reset();$('tasks').innerHTML='';$('editId').value=h?.id||'';window.formSelectedDates=[...(h?.selectedDates||[])];window.formExcludedDates=[...(h?.excludedDates||[])];window.formExcludedDays=[...(h?.excludedDays||[])];$('formTitle').textContent=T(h?'Edit habit':'Create a habit');$('habitName').value=h?.name||'';$('startDate').value=h?.start||iso(new Date());$('endDate').value=h?.end||'';$('frequency').value=h?.frequency||'daily';$('interval').value=h?.interval||2;$('actionTime').value=h?.time||'07:00';$('deadline').value=h?.deadline||'08:00';$('duration').value=h?.duration||'';$('reminder').value=h?.reminder||0;$('reminderOn').checked=!!h?.reminderOn;{let e=ethOf(iso(new Date()));window.calEth={y:e.y,m:e.m}}window.formEthEx=[...(h?.excludedEthDays||[])];window.formEthInc=[...(h?.includedEthDays||[])];window.ethMode='ex';for(let i=0;i<7;i++){let checked=h?.days?.includes(i)||(!h&&i<5);$('days').children[i].querySelector('input').checked=checked;$('exceptDays').children[i].querySelector('input').checked=!!h?.excludedDays?.includes(i)} (h?.tasks||[]).forEach(t=>addTask(t));toggleDays();renderScheduleDateList();refreshDatePickers();$('habitModal').classList.add('show')}
+function closeForm(){$('habitModal').classList.remove('show')}
+function addTask(value=''){let d=document.createElement('div');d.className='taskrow';d.innerHTML='<input maxlength="100" placeholder="'+esc(T('Enter a task'))+'"><button type="button" class="btn danger" aria-label="'+esc(T('Remove task'))+'">×</button>';d.querySelector('input').value=value;d.querySelector('button').onclick=()=>d.remove();$('tasks').appendChild(d)}
+
+/* ---- Ethiopian calendar (Ge'ez) helpers ---- */
+const ETH_MONTHS=[['Meskerem','መስከረም'],['Tikimt','ጥቅምት'],['Hidar','ኅዳር'],['Tahsas','ታኅሣሥ'],['Tir','ጥር'],['Yekatit','የካቲት'],['Megabit','መጋቢት'],['Miazia','ሚያዝያ'],['Ginbot','ግንቦት'],['Sene','ሰኔ'],['Hamle','ሐምሌ'],['Nehase','ነሐሴ'],['Pagume','ጳጉሜን']];
+function gregJdn(y,m,d){let a=Math.floor((14-m)/12),y2=y+4800-a,m2=m+12*a-3;return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045}
+function jdnIso(j){let a=j+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4),d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);let day=e-Math.floor((153*m+2)/5)+1,mon=m+3-12*Math.floor(m/10),yr=100*b+d-4800+Math.floor(m/10);return yr+'-'+String(mon).padStart(2,'0')+'-'+String(day).padStart(2,'0')}
+function ethJdn(y,m,d){return 1724221+365*(y-1)+Math.floor(y/4)+30*m+d-31}
+function jdnToEth(j){let q=Math.floor((j-1723856)/1461),r=(j-1723856)-q*1461,n=(r%365)+365*Math.floor(r/1460);return {y:4*q+Math.floor(r/365)-Math.floor(r/1460),m:Math.floor(n/30)+1,d:n%30+1}}
+function ethOf(dateIso){let p=dateIso.split('-').map(Number);return jdnToEth(gregJdn(p[0],p[1],p[2]))}
+function ethMonthLen(y,m){return m<13?30:(y%4===3?6:5)}
+function ethName(e){return emName(e.m)+' '+e.d+', '+e.y}
+/* "All days except": returns 'on' | 'restored' | 'date' | 'day' (reason a day is off) */
+function exceptCalc(date,cfg){let dow=(parseDate(date).getDay()+6)%7,ed=ethOf(date).d;
+ let blocked=(cfg.ex||[]).includes(ed)||(cfg.dates||[]).includes(date)?'date':(cfg.days||[]).includes(dow)?'day':'';
+ if((cfg.inc||[]).includes(ed))return blocked?'restored':'on';return blocked||'on'}
+function formCfg(){return {ex:window.formEthEx,inc:window.formEthInc,dates:window.formExcludedDates,days:[...$('exceptDays').querySelectorAll('input')].map((x,i)=>x.checked?i:null).filter(x=>x!==null)}}
+function toggleDays(){let f=$('frequency').value;$('dayPicker').style.display=f==='selected'?'block':'none';$('exceptDayPicker').style.display=f==='except'?'block':'none';$('customPicker').style.display=f==='custom'?'block':'none';$('datePickerGroup').style.display=f==='dates'?'block':'none';$('datePickerHelp').textContent=T('Only dates added below will be scheduled.');renderScheduleDateList();renderEthPicker()}
+function renderEthPicker(){if(!$('ethGrid'))return;let ex=window.formEthEx||[],inc=window.formEthInc||[],mode=window.ethMode||'ex';
+ document.querySelectorAll('#ethMode .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.m===mode));
+ $('ethHelp').textContent=T(mode==='ex'?'Tap day numbers that should NOT be scheduled. They are skipped in every Ethiopian month and year.':'Tap day numbers that must ALWAYS be scheduled in every Ethiopian month and year, even on an excluded weekday.');
+ let g='';for(let d=1;d<=30;d++)g+=`<button type="button" class="ethd${ex.includes(d)?' ex':''}${inc.includes(d)?' inc':''}" data-d="${d}" aria-pressed="${ex.includes(d)||inc.includes(d)}">${d}</button>`;$('ethGrid').innerHTML=g;
+ let list=a=>a.length?a.slice().sort((x,y)=>x-y).join(', '):T('none');
+ $('ethSum').innerHTML=`${T('Without schedule')}: <b>${list(ex)}</b><br>${T('Within schedule')}: <b>${list(inc)}</b>`;
+ let leg=window.formExcludedDates||[];$('legacyExcl').style.display=leg.length?'block':'none';
+ $('legacyList').innerHTML=leg.map(v=>`<span class="pill">${esc(fmtDate(v))} <button type="button" onclick="removeLegacyDate('${v}')" style="border:0;background:none;color:inherit" aria-label="${esc(T('Remove'))} ${esc(fmtDate(v))}">×</button></span>`).join('');
+ renderMonthlyScheduleSummary()}
+function removeLegacyDate(v){window.formExcludedDates=(window.formExcludedDates||[]).filter(x=>x!==v);renderEthPicker()}
+function stepEthMonth(n){let c=window.calEth||(window.calEth={y:2019,m:1});c.m+=n;if(c.m>13){c.m=1;c.y++}if(c.m<1){c.m=13;c.y--}renderMonthlyScheduleSummary()}
+function renderMonthlyScheduleSummary(){if(!$('monthEligible')||$('frequency').value!=='except')return;
+ let c=window.calEth||(()=>{let e=ethOf(iso(new Date()));return window.calEth={y:e.y,m:e.m}})(),len=ethMonthLen(c.y,c.m),start=$('startDate').value||'0000-01-01',end=$('endDate').value||'9999-12-31',cfg=formCfg();
+ let elig=0,off=0,byDate=0,byDay=0,rest=0,outside=0,first=jdnIso(ethJdn(c.y,c.m,1)),last=jdnIso(ethJdn(c.y,c.m,len));
+ for(let d=1;d<=len;d++){let date=jdnIso(ethJdn(c.y,c.m,d));if(date<start||date>end){outside++;continue}elig++;let r=exceptCalc(date,cfg);if(r==='date'){off++;byDate++}else if(r==='day'){off++;byDay++}else if(r==='restored')rest++}
+ $('ethMonthLabel').textContent=emName(c.m)+' '+c.y+' '+T('E.C.');
+ $('monthEligible').textContent=elig;$('monthExcluded').textContent=off;$('monthScheduled').textContent=elig-off;
+ let gf=isEth()?fmtDate(first):first,gl=isEth()?fmtDate(last):last;
+ $('monthlyScheduleNote').textContent=T('{len} days ({first} to {last}). {outside} outside the habit\'s date range · {byDate} skipped by date · {byDay} skipped by weekday · {rest} kept by "within schedule".',{len,first:gf,last:gl,outside,byDate,byDay,rest})}
+function addScheduleDate(){let v=$('scheduleDate').value;if(!v){alert(T('Choose a date first.'));return}let a=window.formSelectedDates;if(!a.includes(v))a.push(v);a.sort();renderScheduleDateList()}
+function removeScheduleDate(v){window.formSelectedDates=window.formSelectedDates.filter(x=>x!==v);renderScheduleDateList()}
+function renderScheduleDateList(){if(!$('scheduleDateList'))return;if($('frequency').value!=='dates')return;let a=window.formSelectedDates||[];$('scheduleDateList').innerHTML=a.length?a.map(v=>`<span class="pill">${esc(fmtDate(v))} <button type="button" onclick="removeScheduleDate('${v}')" style="border:0;background:none;color:inherit" aria-label="${esc(T('Remove'))} ${esc(fmtDate(v))}">×</button></span>`).join(''):'<span class="small">'+T('No dates added yet.')+'</span>'}
+document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('#ethGrid .ethd');if(b){let d=Number(b.dataset.d),mode=window.ethMode||'ex',A=mode==='ex'?'formEthEx':'formEthInc',B=mode==='ex'?'formEthInc':'formEthEx';if(window[A].includes(d))window[A]=window[A].filter(x=>x!==d);else{window[A].push(d);window[B]=window[B].filter(x=>x!==d)}renderEthPicker();return}
+ let m=e.target.closest&&e.target.closest('#ethMode .seg-btn');if(m){window.ethMode=m.dataset.m;renderEthPicker()}});
+function editHabit(id){let h=habits.find(x=>x.id===id);if(h)openForm(h)}
+function archiveHabit(id){if(!confirm(T('Archive this habit? Its history will be preserved.')))return;let h=habits.find(x=>x.id===id);if(h){h.archived=true;save();renderAll()}}
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value,h=habits.find(x=>x.id===id);let frequency=$('frequency').value;let days=[...$('days').querySelectorAll('input')].map((x,i)=>x.checked?i:null).filter(x=>x!==null);if(frequency==='selected'&&!days.length){alert(T('Choose at least one weekday.'));return}if(frequency==='dates'&&!(window.formSelectedDates||[]).length){alert(T('Add at least one selected date.'));return}let obj={id:id||uid(),name:$('habitName').value.trim(),start:$('startDate').value,end:$('endDate').value,frequency,days,selectedDates:[...(window.formSelectedDates||[])],excludedDates:[...(window.formExcludedDates||[])],excludedEthDays:frequency==='except'?[...(window.formEthEx||[])].sort((a,b)=>a-b):[],includedEthDays:frequency==='except'?[...(window.formEthInc||[])].sort((a,b)=>a-b):[],excludedDays:[...$('exceptDays').querySelectorAll('input')].map((x,i)=>x.checked?i:null).filter(x=>x!==null),interval:Math.max(1,Number($('interval').value)||1),time:$('actionTime').value,deadline:$('deadline').value,duration:$('duration').value,reminder:Number($('reminder').value),reminderOn:$('reminderOn').checked,tasks:[...$('tasks').querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean),paused:false,archived:false};if(!obj.name||!obj.start){alert(T('Enter a habit name and start date.'));return}if(obj.end&&obj.end<obj.start){alert(T('End date cannot be before start date.'));return}if(h){Object.assign(h,obj)}else habits.push(obj);if(obj.reminderOn&&obj.reminder>0&&('Notification'in window)&&Notification.permission==='default')Notification.requestPermission();save();closeForm();renderAll();showTab('dashboard')});
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('days').innerHTML=dayNames.map((d,i)=>`<label class="day"><input type="checkbox" value="${i}">${d}</label>`).join('');$('exceptDays').innerHTML=dayNames.map((d,i)=>`<label class="day"><input type="checkbox" value="${i}">${d}</label>`).join('');$('exceptDays').addEventListener('change',renderMonthlyScheduleSummary);$('startDate').addEventListener('change',renderMonthlyScheduleSummary);$('endDate').addEventListener('change',renderMonthlyScheduleSummary);
+function toggleThemeMenu(){$('themeMenu').classList.toggle('open')}
+function setTheme(theme){document.body.dataset.theme=theme==='default'?'':theme;localStorage.setItem('lobstur_habit_theme',theme);$('themeMenu').classList.remove('open')}
+function setupReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date();habits.filter(h=>h.reminderOn&&h.reminder>0&&!h.archived).forEach(h=>{let date=iso(now);if(!occurrence(h,date)||getRecord(h.id,date))return;let [hh,mm]=(h.time||'00:00').split(':').map(Number);let t=new Date(now);t.setHours(hh,mm,0,0);t.setMinutes(t.getMinutes()-h.reminder);if(t>now&&t-now<60000)new Notification(T('Habit reminder'),{body:T('{name} starts in {n} minutes.',{name:h.name,n:h.reminder})})})}
+function requestNotifications(){if('Notification'in window)Notification.requestPermission().then(p=>alert(p==='granted'?'Browser reminders enabled while this app is open.':'Notification permission was not granted.'));else alert('Browser notifications are not supported on this device.')}
+
+/* ================= Accounts: sign up / log in (stored on this device) ================= */
+const USERS='lobstur_users_v1',SESSION='lobstur_session_v1',QUESTIONS=['What is your mother\u2019s first name?','What was the name of your first school?','What is the name of the town where you were born?','What was your childhood nickname?','What is your favourite teacher\u2019s name?'];
+const SUPABASE_URL='https://mmpxvnbpnyutahmkmasd.supabase.co',SUPABASE_ANON_KEY='sb_publishable_tUzPYqMrH54XXSfA5huxUQ_r9v5sjFK';
+const sb=(window.supabase&&!SUPABASE_URL.startsWith('YOUR_'))?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+function phoneEmail(p){return 'p'+String(p).replace(/\D/g,'')+'@ethiohabit.phone'}
+async function sbPass(phone,pin){return hashSecret(pin,'ethiohabit:'+phone)}
+let pushT=null;
+let pending=false,prefetch=null,lastAt='',rt=null,dirty=false,syncState='idle',lastSyncOk='';
+let syncSince=0,syncTimer=null;
+function setSync(st){clearTimeout(syncTimer);let prev=syncState;syncState=st;if(st==='syncing'){if(prev!=='syncing')syncSince=Date.now();paintSync(st);return}
+ let w=prev==='syncing'?700-(Date.now()-syncSince):0;if(w>0)syncTimer=setTimeout(()=>paintSync(st),w);else paintSync(st)}
+function paintSync(st){let b=$('syncBtn');if(!b)return;if(st==='synced')lastSyncOk=nowHM();b.className='syncbtn '+st;
+ $('syncIcon').textContent={syncing:'⟳',synced:'✓',failed:'✕',idle:'⟳'}[st]||'⟳';
+ $('syncText').textContent=T({syncing:'Syncing…',synced:'Synced',failed:'Sync failed',idle:'Sync'}[st]||'Sync');
+ b.title=st==='failed'?T('Tap to retry'):(lastSyncOk?T('Last synced {t}',{t:fmt12(lastSyncOk)}):T('Tap to sync'))}
+function manualSync(){if(!sb||!currentUser||syncState==='syncing')return;if(dirty||pending)pushNow().then(()=>{if(!dirty)cloudPull()});else cloudPull()}
+window.addEventListener('offline',()=>{if(currentUser)setSync('failed')});window.addEventListener('online',()=>{if(currentUser)manualSync()});
+function applyRemote(d){if(JSON.stringify({habits:d.habits||[],records:d.records||[],comments:d.comments||{}})===JSON.stringify({habits,records,comments}))return;habits=d.habits||[];records=d.records||[];comments=d.comments||{};localStorage.setItem(STORE,JSON.stringify({habits,records,comments}));renderAll()}
+function rtStart(){if(!sb||!currentUser||rt)return;rt=sb.channel('ud-'+currentUser.id).on('postgres_changes',{event:'*',schema:'public',table:'user_data',filter:'user_id=eq.'+currentUser.id},p=>{let n=p.new;if(!n||!n.data||pending||Date.parse(n.updated_at)===Date.parse(lastAt))return;applyRemote(n.data);setSync('synced')}).subscribe(st=>{if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')setSync('failed')})}
+function rtStop(){if(rt&&sb){sb.removeChannel(rt)}rt=null}
+async function pushNow(){if(!sb||!currentUser)return;clearTimeout(pushT);pushT=null;lastAt=new Date().toISOString();setSync('syncing');let r;try{r=await sb.from('user_data').upsert({user_id:currentUser.id,data:{habits,records,comments},updated_at:lastAt})}catch(e){r={error:e}}pending=false;if(r.error){dirty=true;setSync('failed');console.warn('Sync failed:',r.error.message||r.error)}else{dirty=false;setSync('synced')}}
+function cloudPush(){if(!sb||!currentUser)return;pending=true;dirty=true;clearTimeout(pushT);pushT=setTimeout(pushNow,250)}
+async function cloudPull(){if(!sb||!currentUser)return;rtStart();setSync('syncing');let r=prefetch;prefetch=null;if(!r){try{r=await sb.from('user_data').select('data').eq('user_id',currentUser.id).maybeSingle()}catch(e){r={error:e}}}if(r.error){setSync('failed');return}
+ let d=r.data&&r.data.data;
+ if(d&&((d.habits||[]).length+(d.records||[]).length)){if(JSON.stringify({habits:d.habits||[],records:d.records||[],comments:d.comments||{}})!==JSON.stringify({habits,records,comments})){habits=d.habits||[];records=d.records||[];comments=d.comments||{};localStorage.setItem(STORE,JSON.stringify({habits,records,comments}));renderAll()}setSync('synced')}
+ else if(habits.length||records.length)cloudPush();else setSync('synced')}
+document.addEventListener('visibilitychange',()=>{if(!currentUser)return;if(document.visibilityState==='hidden'){if(pending)pushNow()}else if(!pending)cloudPull()});
+async function loadProfile(id){let r=await sb.from('profiles').select('name,phone,photo').eq('id',id).single();if(r.error)return null;return {id,name:r.data.name,phone:r.data.phone,photo:r.data.photo||undefined}}
+function getUsers(){try{return JSON.parse(localStorage.getItem(USERS)||'[]')}catch(e){return[]}}
+function putUsers(u){localStorage.setItem(USERS,JSON.stringify(u))}
+function normPhone(p){let s=String(p||'').replace(/[\s\-().]/g,'');if(s.startsWith('+251'))s='0'+s.slice(4);else if(/^251\d{9}$/.test(s))s='0'+s.slice(3);else if(/^[79]\d{8}$/.test(s))s='0'+s;return s}
+function validPhone(s){return /^0[79]\d{8}$/.test(s)||/^\+?\d{9,15}$/.test(s)}
+function validPin(p){return /^\d{4,6}$/.test(p)}
+function normAns(a){return String(a||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function newSalt(){let a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function hashSecret(secret,salt){
+ if(window.crypto&&crypto.subtle){let enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveBits']);let bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+ let str=salt+secret,h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 'f'+(4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
+function lockKey(p){return 'lobstur_lock_'+p}
+function lockLeft(p){try{let l=JSON.parse(localStorage.getItem(lockKey(p))||'{}');return l.until>Date.now()?Math.ceil((l.until-Date.now())/1000):0}catch(e){return 0}}
+function failAttempt(p){let l={};try{l=JSON.parse(localStorage.getItem(lockKey(p))||'{}')}catch(e){}l.n=(l.n||0)+1;if(l.n>=5){l.until=Date.now()+60000;l.n=0}localStorage.setItem(lockKey(p),JSON.stringify(l))}
+function clearFails(p){localStorage.removeItem(lockKey(p))}
+function authMsg(t,ok){let e=$('authErr');e.textContent=t?T(t):'';e.classList.toggle('ok',!!ok)}
+let pendingUser=null;
+function authView(v){['loginForm','forgotForm','signupForm'].forEach(id=>$(id).hidden=true);$(v+'Form').hidden=false;authMsg('')
+ if(v==='login'){$('lgStep1').hidden=false;$('lgStep2').hidden=true;$('lgPin').value='';pendingUser=null}}
+function resetAuthForms(){['lgPhone','lgPin','fgAnswer','fgPin','fgPin2','suName','suPhone','suPin','suPin2','suA'].forEach(id=>$(id).value='')}
+function startSession(u){currentUser=u;STORE=LEGACY+'_u_'+u.id;
+ if(localStorage.getItem(STORE)===null&&!localStorage.getItem('lobstur_legacy_claimed')&&localStorage.getItem(LEGACY)){localStorage.setItem(STORE,localStorage.getItem(LEGACY));localStorage.setItem('lobstur_legacy_claimed',u.id)}
+ markActive();load();renderGreeting();$('whoami').textContent='👤 '+u.name+' · '+u.phone;renderAvatar();
+ resetAuthForms();$('auth').classList.remove('show');document.body.classList.remove('locked');showTab('dashboard');window.scrollTo(0,0);cloudPull()}
+function logout(reason){rtStop();dirty=false;pending=false;setSync('idle');if(sb)sb.auth.signOut();closeProfile();$('idleWarn').classList.remove('show');localStorage.removeItem(SESSION);localStorage.removeItem(ACTIVE);currentUser=null;STORE=LEGACY;habits=[];records=[];comments={};recIdx=null;closeForm();$('themeMenu').classList.remove('open');document.body.classList.add('locked');$('auth').classList.add('show');resetAuthForms();authView('login');if(typeof reason==='string')authMsg(reason)}
+
+/* ================= Lobstur mascot ================= */
+function mascotSVG(n){
+ const claw=`<path d="M98 115 Q66 118 62 82" fill="none" stroke="url(#lo${n})" stroke-width="9" stroke-linecap="round"/><ellipse cx="62" cy="64" rx="17" ry="21" transform="rotate(-18 62 64)" fill="url(#lo${n})" stroke="#a8280f" stroke-width="1.5"/><path d="M48 54 C37 36 43 18 56 13 C58 29 64 39 67 53Z" fill="url(#lo${n})" stroke="#a8280f" stroke-width="1.5" stroke-linejoin="round"/><path d="M65 52 C71 36 81 24 94 24 C92 38 86 48 81 60Z" fill="url(#lo${n})" stroke="#a8280f" stroke-width="1.5" stroke-linejoin="round"/>`;
+ const legs=`<g stroke="#e4572e" stroke-width="4" stroke-linecap="round" fill="none"><path d="M100 128 L72 124"/><path d="M99 142 L68 146"/><path d="M100 156 L76 168"/></g>`;
+ return `<svg class="lob" viewBox="0 0 240 240" role="img" aria-label="Lobstur the lobster mascot"><defs>
+<linearGradient id="lo${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#d9391f"/></linearGradient>
+<linearGradient id="lr${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#4ade80"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+<radialGradient id="lg${n}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#7be495"/><stop offset="1" stop-color="#0f7a3e"/></radialGradient>
+<linearGradient id="lk${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d9a21c"/></linearGradient></defs>
+<circle class="ring" cx="120" cy="125" r="98" fill="none" stroke="url(#lr${n})" stroke-width="7" stroke-dasharray="190 40" stroke-linecap="round" opacity=".85"/>
+<g class="coin"><circle cx="38" cy="168" r="10" fill="url(#lk${n})" stroke="#b8860b"/><text x="38" y="172" font-size="11" font-weight="800" text-anchor="middle" fill="#8a5d00">$</text></g>
+<g class="coin c2"><circle cx="205" cy="160" r="10" fill="url(#lk${n})" stroke="#b8860b"/><text x="205" y="164" font-size="11" font-weight="800" text-anchor="middle" fill="#8a5d00">$</text></g>
+<g class="coin c3"><circle cx="190" cy="40" r="9" fill="url(#lk${n})" stroke="#b8860b"/><text x="190" y="44" font-size="10" font-weight="800" text-anchor="middle" fill="#8a5d00">$</text></g>
+<g class="lb">
+<g class="antL"><path d="M112 74 Q94 42 68 14" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round"/></g>
+<g class="antR"><path d="M128 74 Q146 42 172 14" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round"/></g>
+<g class="legs">${legs}</g><g transform="translate(240 0) scale(-1 1)"><g class="legs r">${legs}</g></g>
+<g class="tail"><ellipse cx="104" cy="214" rx="9" ry="16" transform="rotate(25 104 214)" fill="url(#lo${n})" stroke="#a8280f"/><ellipse cx="136" cy="214" rx="9" ry="16" transform="rotate(-25 136 214)" fill="url(#lo${n})" stroke="#a8280f"/><ellipse cx="120" cy="218" rx="10" ry="17" fill="url(#lo${n})" stroke="#a8280f"/></g>
+<path d="M120 68 C97 70 91 100 95 130 C97 160 103 184 107 204 L133 204 C137 184 143 160 145 130 C149 100 143 70 120 68Z" fill="url(#lo${n})" stroke="#a8280f" stroke-width="1.5"/>
+<path d="M101 176 Q120 183 139 176M103 188 Q120 195 137 188" fill="none" stroke="#a8280f" stroke-width="1.5" opacity=".6"/>
+<g class="clawL">${claw}</g><g transform="translate(240 0) scale(-1 1)"><g class="clawR">${claw}</g></g>
+<g class="eye"><circle cx="109" cy="89" r="7.5" fill="#fff" stroke="#a8280f"/><circle cx="110" cy="91" r="4" fill="#1b2a5a"/><circle cx="111.5" cy="89" r="1.4" fill="#fff"/></g>
+<g class="eye"><circle cx="131" cy="89" r="7.5" fill="#fff" stroke="#a8280f"/><circle cx="130" cy="91" r="4" fill="#1b2a5a"/><circle cx="131.5" cy="89" r="1.4" fill="#fff"/></g>
+<circle class="cheek" cx="101" cy="102" r="4.5" fill="#ff8fab"/><circle class="cheek" cx="139" cy="102" r="4.5" fill="#ff8fab"/>
+<path class="flat" d="M112 104 Q120 108 128 104" fill="none" stroke="#7a1409" stroke-width="2.4" stroke-linecap="round"/>
+<g class="smile"><path d="M108 100 Q120 124 132 100 Q120 105 108 100Z" fill="#7a1409" stroke="#7a1409" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="120" cy="112" rx="6" ry="3" fill="#ff8a8a"/></g>
+<circle cx="120" cy="152" r="24" fill="url(#lg${n})" stroke="#0b6b3a" stroke-width="3"/><circle cx="120" cy="152" r="19" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="120" cy="148" r="5" fill="#0b1f17"/><path d="M116 150 L124 150 L126 165 L114 165Z" fill="#0b1f17"/>
+<g class="key"><path d="M121 145.5 H174 V150.5 H121Z" fill="url(#lk${n})" stroke="#b8860b" stroke-width="1"/><path d="M150 150.5 v6 h5 v-6 M160 150.5 v4 h4 v-4" fill="url(#lk${n})" stroke="#b8860b" stroke-width="1"/><path fill-rule="evenodd" d="M182 136 a12 12 0 1 0 0.01 0Z M182 144 a4 4 0 1 1 -0.01 0Z" fill="url(#lk${n})" stroke="#b8860b" stroke-width="1.2"/></g>
+</g></svg>`}
+$('mascotLogin').innerHTML=mascotSVG('a');$('mascotSignup').innerHTML=mascotSVG('b');$('mascotForgot').innerHTML=mascotSVG('c');
+let happyT;function lobsterHappy(ms){document.querySelectorAll('.lob').forEach(l=>l.classList.add('happy'));clearTimeout(happyT);happyT=setTimeout(()=>document.querySelectorAll('.lob').forEach(l=>l.classList.remove('happy')),ms||1000)}
+function celebrate(cb){lobsterHappy(1600);setTimeout(cb,1100)}
+$('auth').addEventListener('input',()=>lobsterHappy(900));
+$('auth').addEventListener('focusin',e=>{if(/INPUT|SELECT/.test(e.target.tagName))lobsterHappy(900)});
+$('auth').addEventListener('click',e=>{if(e.target.closest('.seg-btn,.btn,.authlink'))lobsterHappy(900)});
+setTimeout(()=>{if($('auth').classList.contains('show'))lobsterHappy(1500)},500);
+
+/* ================= Session timeout: auto log-out after 200 s without action ================= */
+const IDLE_MS=200000,WARN_MS=30000,ACTIVE='lobstur_last_active_v1';
+let lastAct=Date.now(),lastStored=0;
+function markActive(){lastAct=Date.now();if(lastAct-lastStored>3000||!lastStored){lastStored=lastAct;try{localStorage.setItem(ACTIVE,String(lastAct))}catch(e){}}}
+function idleFor(){let st=Number(localStorage.getItem(ACTIVE))||0;return Date.now()-Math.max(lastAct,st)}
+['pointerdown','keydown','touchstart','wheel','scroll','input','change'].forEach(ev=>document.addEventListener(ev,()=>{if(currentUser){markActive();$('idleWarn').classList.remove('show')}},{capture:true,passive:true}));
+function idleTick(){if(!currentUser)return;let idle=idleFor();
+ if(idle>=IDLE_MS){logout(T('Session expired after {n} seconds of inactivity. Please log in again.',{n:Math.round(IDLE_MS/1000)}));return}
+ let left=Math.ceil((IDLE_MS-idle)/1000),w=$('idleWarn');
+ if(idle>=IDLE_MS-WARN_MS){w.innerHTML=T('Logging out in {s} due to inactivity. Tap anywhere to stay signed in.',{s:'<b>'+left+'s</b>'});w.classList.add('show')}else w.classList.remove('show')}
+setInterval(idleTick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)idleTick()});
+
+/* ================= Profile & photo ================= */
+function avatarHTML(u){return u&&u.photo?`<img src="${u.photo}" alt="">`:esc((u&&u.name||'?').trim().charAt(0).toUpperCase()||'?')}
+function renderAvatar(){let u=currentUser;$('avatarBtn').innerHTML=avatarHTML(u);$('avatarBig').innerHTML=avatarHTML(u);if(u){$('pfName').textContent=u.name;$('pfPhone').textContent=u.phone;$('pfRemove').style.display=u.photo?'':'none'}}
+function openProfile(){$('pfMsg').textContent='';hidePfPin();renderAvatar();$('profileModal').classList.add('show')}
+function closeProfile(){$('profileModal').classList.remove('show');hidePfPin()}
+function showPfPin(){['pcOld','pcNew','pcNew2'].forEach(i=>$(i).value='');$('pcMsg').textContent='';$('pcMsg').style.color='';$('pfMain').hidden=true;$('pfPinView').hidden=false;$('pcOld').focus()}
+function hidePfPin(){$('pfPinView').hidden=true;$('pfMain').hidden=false;['pcOld','pcNew','pcNew2'].forEach(i=>$(i).value='')}
+['pcOld','pcNew','pcNew2'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)}));
+$('pfPinView').addEventListener('submit',async e=>{e.preventDefault();let m=$('pcMsg');m.style.color='var(--red)';let u=currentUser;if(!u||!sb)return;
+ let left=lockLeft(u.phone);if(left){m.textContent=T('Too many attempts. Try again in {n} seconds.',{n:left});return}
+ let o=$('pcOld').value,n=$('pcNew').value,n2=$('pcNew2').value;
+ if(!validPin(o)){m.textContent=T('Enter your current 4–6 digit PIN.');return}if(!validPin(n)){m.textContent=T('New PIN must be 4 to 6 digits.');return}if(n!==n2){m.textContent=T('New PINs do not match.');return}if(n===o){m.textContent=T('New PIN must be different from the current PIN.');return}
+ let chk=await sb.auth.signInWithPassword({email:phoneEmail(u.phone),password:await sbPass(u.phone,o)});
+ if(chk.error){failAttempt(u.phone);$('pcOld').value='';m.textContent=lockLeft(u.phone)?T('Too many attempts. Try again in {n} seconds.',{n:60}):T('Current PIN is incorrect.');return}
+ clearFails(u.phone);let up=await sb.auth.updateUser({password:await sbPass(u.phone,n)});if(up.error){m.textContent=up.error.message;return}
+ hidePfPin();$('pfMsg').textContent=T('PIN changed ✓')});
+$('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))closeProfile()});
+function savePhoto(photo){if(!currentUser)return false;if(photo)currentUser.photo=photo;else delete currentUser.photo;renderAvatar();if(sb)sb.from('profiles').update({photo:photo||null}).eq('id',currentUser.id).then(r=>{if(r.error)$('pfMsg').textContent=r.error.message});return true}
+function removePhoto(){if(savePhoto(null))$('pfMsg').textContent=T('Photo removed.')}
+$('pfFile').addEventListener('change',e=>{let f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(!/^image\//.test(f.type)){$('pfMsg').textContent=T('Please choose an image file.');return}
+ if(f.size>15*1024*1024){$('pfMsg').textContent=T('Image is too large (max 15 MB).');return}
+ let rd=new FileReader();rd.onerror=()=>{$('pfMsg').textContent=T('Could not read that image.')};
+ rd.onload=()=>{let img=new Image();img.onerror=()=>{$('pfMsg').textContent=T('Could not open that image.')};
+  img.onload=()=>{let N=256,c=document.createElement('canvas');c.width=c.height=N;let x=c.getContext('2d'),m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;x.fillStyle='#fff';x.fillRect(0,0,N,N);x.drawImage(img,sx,sy,m,m,0,0,N,N);
+   if(savePhoto(c.toDataURL('image/jpeg',.85)))$('pfMsg').textContent=T('Photo updated ✓')};
+  img.src=rd.result};rd.readAsDataURL(f)});
+
+/* ================= i18n DOM translator ================= */
+const I18N_SKIP=['habitList','todayList','perfBody','historyList','recommendationList','calendarGrid','calendarDetail','scheduleDateList','legacyList','tasks','pfName','pfPhone','whoami','lgWho','fgWho','fgQuestion','greeting','perfMonthSel','perfYearSel','ethGrid','ethSum','ethHelp','monthlyScheduleNote','ethMonthLabel','monthLabel','todayDate','habitCount','perfSubtitle','idleWarn','authErr','pcMsg','pfMsg','formTitle','datePickerHelp','stTitle','nameTip','statToday','statDone','statStreak','monthEligible','monthScheduled','monthExcluded'];
+I18N_SKIP.forEach(id=>{let e=document.getElementById(id);if(e)e.setAttribute('data-noi18n','')});
+Object.assign(I18N.am,{"Skip + details":"ዝለል + ዝርዝር","Skip task":"ተግባር ዝለል","Skip habit":"ልማድ ዝለል","Time action was done (later than scheduled)":"ተግባሩ የተከናወነበት ሰዓት (ከታቀደው በኋላ)","Comment (optional)":"አስተያየት (አማራጭ)","Why are you skipping?":"ለምን ይዘላሉ?","Undo skip":"መዝለልን ሰርዝ","Cancel":"ሰርዝ","at {t}":"በ {t}","Skipped":"ተዘሏል","Sync":"አመሳስል","Synced":"ተመሳስሏል","Sync failed":"ማመሳሰል አልተሳካም","Syncing…":"በማመሳሰል ላይ…","Tap to retry":"እንደገና ለመሞከር ይንኩ","Tap to sync":"ለማመሳሰል ይንኩ","Last synced {t}":"መጨረሻ የተመሳሰለው {t}"});
+const ORIG_ATTR=new WeakMap();
+function i18nWalk(root){let d=settings.lang==='en'?null:I18N[settings.lang];
+ let w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{let p=n.parentElement;return(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('[data-noi18n]'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n;
+ while(n=w.nextNode()){if(n.__en===undefined)n.__en=n.nodeValue;let t=n.__en.trim(),v=(d&&t&&t in d)?n.__en.replace(t,d[t]):n.__en;if(n.nodeValue!==v)n.nodeValue=v}
+ root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{if(el.closest('[data-noi18n]'))return;let o=ORIG_ATTR.get(el);if(!o){o={};ORIG_ATTR.set(el,o)}['placeholder','title','aria-label'].forEach(a=>{if(!el.hasAttribute(a))return;if(o[a]===undefined)o[a]=el.getAttribute(a);let t=o[a].trim();el.setAttribute(a,(d&&t in d)?d[t]:o[a])})})}
+function renderGreeting(){$('greeting').textContent=currentUser?T('Hi, {name}. Your habits. Your rhythm.',{name:currentUser.name}):T('Your habits. Your rhythm.')}
+function refreshAuthTexts(){if(pendingUser){$('lgWho').textContent=T('Hello, {name} · {phone}',{name:pendingUser.name,phone:pendingUser.phone});$('fgWho').textContent=T('Account: {phone}',{phone:pendingUser.phone});$('fgQuestion').textContent=T(pendingUser.q)}}
+function applyI18n(){document.documentElement.lang=settings.lang==='am'?'am':'en';refreshAuthTexts();i18nWalk(document.body);if(currentUser)renderGreeting();else renderGreeting();document.body.classList.toggle('eth',isEth());refreshDatePickers();markSettings()}
+
+/* ================= Settings: language + calendar ================= */
+let settingsWhich='lang';
+function openSetting(w){settingsWhich=w;$('themeMenu').classList.remove('open');$('stLang').style.display=w==='lang'?'block':'none';$('stCal').style.display=w==='cal'?'block':'none';markSettings();$('settingsModal').classList.add('show')}
+function closeSetting(){$('settingsModal').classList.remove('show')}
+function markSettings(){$('stTitle').textContent=T(settingsWhich==='lang'?'Language':'Calendar');document.querySelectorAll('#settingsModal [data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===settings.lang));document.querySelectorAll('#settingsModal [data-cal]').forEach(b=>b.classList.toggle('active',b.dataset.cal===settings.cal));document.querySelectorAll('#authLang [data-l]').forEach(b=>b.classList.toggle('active',b.dataset.l===settings.lang))}
+function setLang(l){if(settings.lang===l)return markSettings();settings.lang=l;saveSettings();applyI18n();if(currentUser)renderAll();authMsg('')}
+function setCal(c){if(settings.cal===c)return markSettings();settings.cal=c;saveSettings();resetCalState();document.body.classList.toggle('eth',isEth());refreshDatePickers();markSettings();if(currentUser)renderAll()}
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))return closeSetting();let b=e.target.closest('[data-lang],[data-cal]');if(!b)return;if(b.dataset.lang)setLang(b.dataset.lang);else setCal(b.dataset.cal)});
+$('authLang').addEventListener('click',e=>{let b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
+
+/* ================= Ethiopian date pickers for the habit form ================= */
+const DP_OPT={startDate:false,endDate:true,scheduleDate:true};
+function dpBuild(id){let inp=$(id),box=document.createElement('div');box.className='dp';box.id='dp_'+id;box.dataset.opt=DP_OPT[id]?'1':'';box.setAttribute('data-noi18n','');box.innerHTML='<select aria-label="d"></select><select aria-label="m"></select><select aria-label="y"></select>';inp.insertAdjacentElement('afterend',box);box.addEventListener('change',e=>dpChanged(id,e.target))}
+function dpDayOpts(box,dv){let [sd,sm,sy]=box.children,opt=box.dataset.opt==='1',y=Number(sy.value),m=Number(sm.value),len=(y&&m)?ethMonthLen(y,m):30,h=opt?'<option value="">'+esc(T('Day'))+'</option>':'';for(let d=1;d<=len;d++)h+='<option value="'+d+'">'+d+'</option>';sd.innerHTML=h;sd.value=dv?String(Math.min(Number(dv),len)):''}
+function dpRefresh(id){let inp=$(id),box=$('dp_'+id);if(!box)return;let eth=isEth();box.style.display=eth?'flex':'none';inp.style.display=eth?'none':'';if(!eth)return;
+ let opt=box.dataset.opt==='1',v=inp.value,e=v?ethOf(v):null,[sd,sm,sy]=box.children,cy=ethOf(iso(new Date())).y,y0=Math.min(cy-30,e?e.y:cy),y1=Math.max(cy+15,e?e.y:cy);
+ let yo=opt?'<option value="">'+esc(T('Year'))+'</option>':'';for(let y=y1;y>=y0;y--)yo+='<option value="'+y+'">'+y+'</option>';sy.innerHTML=yo;
+ let mo=opt?'<option value="">'+esc(T('Month'))+'</option>':'';for(let m=1;m<=13;m++)mo+='<option value="'+m+'">'+esc(emName(m))+'</option>';sm.innerHTML=mo;
+ sy.value=e?String(e.y):'';sm.value=e?String(e.m):'';dpDayOpts(box,e?e.d:'');
+ sd.setAttribute('aria-label',T('Day'));sm.setAttribute('aria-label',T('Month'));sy.setAttribute('aria-label',T('Year'))}
+function dpChanged(id,src){let inp=$(id),box=$('dp_'+id),[sd,sm,sy]=box.children,t=ethOf(iso(new Date()));
+ if(src&&src.value===''&&box.dataset.opt==='1'){sd.value=sm.value=sy.value=''}
+ if(sd.value||sm.value||sy.value){if(!sy.value)sy.value=String(t.y);if(!sm.value)sm.value=String(t.m);dpDayOpts(box,sd.value||String(t.d))}else dpDayOpts(box,'');
+ let v='';if(sy.value&&sm.value&&sd.value)v=jdnIso(ethJdn(Number(sy.value),Number(sm.value),Number(sd.value)));
+ inp.value=v;inp.dispatchEvent(new Event('change',{bubbles:true}))}
+function refreshDatePickers(){Object.keys(DP_OPT).forEach(dpRefresh)}
+Object.keys(DP_OPT).forEach(dpBuild);
+$('toSignup').addEventListener('click',()=>authView('signup'));$('toLogin').addEventListener('click',()=>{authView('login');$('lgPhone').focus()});
+$('forgotLink').addEventListener('click',()=>authMsg('PIN reset is not available in cloud mode yet.'));
+$('fgBack').addEventListener('click',()=>{authView('login')});
+$('lgBack').addEventListener('click',()=>{authView('login');$('lgPhone').focus()});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();authMsg('');
+ if(!sb){authMsg('Supabase is not configured.');return}
+ if(!$('lgStep1').hidden){let p=normPhone($('lgPhone').value);if(!validPhone(p)){authMsg('Enter a valid phone number.');return}
+  pendingUser={phone:p};$('lgWho').textContent=p;$('lgStep1').hidden=true;$('lgStep2').hidden=false;$('lgPin').value='';$('lgPin').focus();return}
+ let u=pendingUser;if(!u)return authView('login');let left=lockLeft(u.phone);if(left){authMsg(T('Too many attempts. Try again in {n} seconds.',{n:left}));return}
+ let pin=$('lgPin').value;if(!validPin(pin)){authMsg('Enter your 4–6 digit PIN.');return}
+ let r=await sb.auth.signInWithPassword({email:phoneEmail(u.phone),password:await sbPass(u.phone,pin)});
+ if(r.error){failAttempt(u.phone);$('lgPin').value='';authMsg(lockLeft(u.phone)?T('Too many attempts. Try again in {n} seconds.',{n:60}):'Incorrect PIN, or no account for this number.');return}
+ let pr2=await Promise.all([loadProfile(r.data.user.id),sb.from('user_data').select('data').eq('user_id',r.data.user.id).maybeSingle()]),prof=pr2[0];prefetch=pr2[1];if(!prof){authMsg('Could not load your profile.');return}
+ clearFails(u.phone);celebrate(()=>startSession(prof))});
+$('signupForm').addEventListener('submit',async e=>{e.preventDefault();authMsg('');
+ if(!sb){authMsg('Supabase is not configured.');return}
+ let name=$('suName').value.trim(),phone=normPhone($('suPhone').value),pin=$('suPin').value,pin2=$('suPin2').value,q=$('suQ').value,a=normAns($('suA').value);
+ if(!name){authMsg('Enter your name.');return}if(!validPhone(phone)){authMsg('Enter a valid phone number.');return}
+ if(!validPin(pin)){authMsg('PIN must be 4 to 6 digits.');return}if(pin!==pin2){authMsg('PINs do not match.');return}
+ if(a.length<2){authMsg('Enter an answer to your security question.');return}
+ let r=await sb.auth.signUp({email:phoneEmail(phone),password:await sbPass(phone,pin)});
+ if(r.error){authMsg(/registered|exists/i.test(r.error.message)?'This phone number is already registered. Please log in.':r.error.message);return}
+ if(!r.data.session){authMsg('Turn off "Confirm email" in Supabase Auth settings.');return}
+ let u={id:r.data.user.id,name,phone};
+ let pr=await sb.from('profiles').insert({id:u.id,name,phone,question:q,answer_hash:await hashSecret(a,'a:'+phone)});
+ if(pr.error){authMsg(pr.error.message);return}
+ celebrate(()=>startSession(u))});
+$('forgotForm').addEventListener('submit',async e=>{e.preventDefault();authMsg('');let u=pendingUser;if(!u)return authView('login');
+ let left=lockLeft(u.phone);if(left){authMsg(T('Too many attempts. Try again in {n} seconds.',{n:left}));return}
+ let pin=$('fgPin').value,pin2=$('fgPin2').value;if(!validPin(pin)){authMsg('New PIN must be 4 to 6 digits.');return}if(pin!==pin2){authMsg('PINs do not match.');return}
+ let ok=(await hashSecret(normAns($('fgAnswer').value),u.salt+'a'))===u.aHash;if(!ok){failAttempt(u.phone);authMsg(lockLeft(u.phone)?T('Too many attempts. Try again in {n} seconds.',{n:60}):'That answer is not correct.');return}
+ clearFails(u.phone);let users=getUsers(),i=users.findIndex(x=>x.id===u.id);if(i<0)return authView('login');
+ users[i].salt=newSalt();users[i].pinHash=await hashSecret(pin,users[i].salt);users[i].aHash=await hashSecret(normAns($('fgAnswer').value),users[i].salt+'a');putUsers(users);
+ authView('login');authMsg('PIN reset. Log in with your new PIN.',true);$('lgPhone').value=u.phone});
+$('suQ').innerHTML=QUESTIONS.map(q=>`<option value="${esc(q)}">${esc(q)}</option>`).join('');
+['lgPin','fgPin','fgPin2','suPin','suPin2'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)}));
+let savedTheme=localStorage.getItem('lobstur_habit_theme')||'default';document.body.dataset.theme=savedTheme==='default'?'':savedTheme;
+setInterval(setupReminders,60000);
+if(sb)sb.auth.signOut();resetCalState();applyI18n();localStorage.removeItem(SESSION);localStorage.removeItem(ACTIVE);authView('login');
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+</body>
+</html>
